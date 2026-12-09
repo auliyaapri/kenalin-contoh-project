@@ -1,0 +1,10 @@
+# Berlaku untuk semua project di repo ini
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env*.local
+.claude/
+informasi.txt
+assets */
+scripts/*/cache/
