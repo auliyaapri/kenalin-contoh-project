@@ -1,16 +1,40 @@
 'use client';
 
 // Header satu halaman: link ke section (#anchor), sticky, menu HP berupa panel.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Logo } from './Logo';
 import { navLinks } from '@/data/site';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
+
+  // Navbar aktif: section yang sedang berada di tengah layar
+  useEffect(() => {
+    const ids = navLinks.map((l) => l.href.slice(1));
+    const els = ids.map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`);
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+    // Di atas section pertama (hero) tidak ada yang aktif
+    const onScroll = () => {
+      const first = els[0];
+      if (first && first.getBoundingClientRect().top > window.innerHeight * 0.5) setActive('');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-30 bg-background/85 backdrop-blur-md sm:rounded-t-[1.75rem] lg:rounded-t-[2.25rem]">
+    <header className="sticky top-0 z-30 bg-background/85 backdrop-blur-md border-b border-line">
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
         <a href="#beranda" className="flex min-h-11 items-center" aria-label="Contoh Construction, ke atas">
           <Logo />
@@ -21,7 +45,8 @@ export function SiteHeader() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
+                  aria-current={active === l.href ? 'location' : undefined}
+                  className="flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-muted transition-colors hover:bg-surface-2 hover:text-foreground aria-[current=location]:bg-foreground aria-[current=location]:text-background"
                 >
                   {l.label}
                 </a>
@@ -68,7 +93,8 @@ export function SiteHeader() {
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="flex min-h-13 items-center gap-4 border-b border-line font-display text-lg font-semibold"
+                aria-current={active === l.href ? 'location' : undefined}
+                className="flex min-h-13 items-center gap-4 border-b border-line font-display text-lg font-semibold aria-[current=location]:text-accent"
               >
                 <span className="w-6 text-xs font-medium text-muted">0{i + 1}</span>
                 {l.label}

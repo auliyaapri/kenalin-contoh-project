@@ -17,13 +17,14 @@ const Arrow = () => (
 );
 
 function Hero() {
-  const mini = ['rumah-modern-minimalis', 'interior-ruang-keluarga']
+  const mini = ['rumah-modern-minimalis', 'interior-ruang-keluarga'] as const;
+  const miniList = mini
     .map((slug) => projects.find((p) => p.slug === slug)!)
     .map((p) => ({ p, img: p.images[p.slug === 'rumah-modern-minimalis' ? 2 : 0] ?? p.cover }));
 
   return (
-    <section id="beranda" className="wrap pt-2">
-      <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-night lg:rounded-[2.25rem]">
+    <section id="beranda">
+      <div className="relative isolate overflow-hidden bg-night">
         <Image
           src="/images/proyek/rumah-modern-minimalis/02.webp"
           alt="Rumah modern dua lantai dengan kaca besar saat senja"
@@ -35,7 +36,7 @@ function Hero() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/35 to-black/5" />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
 
-        <div className="flex min-h-[38rem] flex-col justify-between gap-12 p-6 text-white sm:p-10 lg:min-h-[44rem] xl:p-14 2xl:min-h-[52rem]">
+        <div className="wrap flex min-h-[calc(100svh-4.5rem)] flex-col justify-between gap-12 py-10 text-white sm:py-14 lg:min-h-[40rem]">
           <div className="max-w-2xl pt-6 sm:pt-10">
             <h1 className="animate-in font-display text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-6xl xl:text-7xl">
               Rumah yang dibangun untuk ditinggali, bukan sekadar dilihat
@@ -79,10 +80,11 @@ function Hero() {
               ))}
             </ul>
             <div className="grid gap-3 sm:grid-cols-2 lg:w-[30rem] xl:w-[34rem]">
-              {mini.map(({ p, img }) => (
+              {miniList.map(({ p, img }) => (
                 <a
                   key={p.slug}
-                  href="#proyek"
+                  href={`#proyek-${p.slug}`}
+                  aria-label={`Lihat detail ${p.name}`}
                   className="lift flex items-center gap-4 rounded-2xl bg-background p-2.5 pr-4 text-foreground"
                 >
                   <span className="relative size-20 shrink-0 overflow-hidden rounded-xl">

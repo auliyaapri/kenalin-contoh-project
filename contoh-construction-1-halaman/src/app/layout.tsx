@@ -43,20 +43,19 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: '#d9dfdc' };
+export const viewport: Viewport = { themeColor: '#f6f4ef' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id" className={`${heading.variable} ${body.variable}`}>
-      <body className="font-sans antialiased sm:p-3 lg:p-5">
+      <body className="font-sans antialiased">
         <a
           href="#konten"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
         >
           Lewati ke konten utama
         </a>
-        {/* "Bingkai" halaman: kertas krem membulat di atas latar sage */}
-        <div className="mx-auto flex min-h-dvh max-w-[120rem] flex-col bg-background sm:min-h-[calc(100dvh-1.5rem)] sm:rounded-[1.75rem] lg:min-h-[calc(100dvh-2.5rem)] lg:rounded-[2.25rem]">
+        <div className="flex min-h-dvh flex-col bg-background">
           <SiteHeader />
           <main id="konten" className="flex flex-1 flex-col">
             {children}
