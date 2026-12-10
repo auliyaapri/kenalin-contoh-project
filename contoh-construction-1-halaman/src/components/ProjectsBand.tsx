@@ -6,7 +6,8 @@ import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { projects } from '@/data/projects';
 import type { Project, WorkType } from '@/data/types';
-import { buildWhatsAppLink, projectMessage } from '@/lib/whatsapp';
+import { siteConfig } from '@/lib/config';
+import { buildWhatsAppLink, projectUrl } from '@/lib/whatsapp';
 
 const typeLabel: Record<WorkType, string> = {
   'bangun-baru': 'Bangun baru',
@@ -24,20 +25,114 @@ function bestImage(p: Project) {
   return [...p.images].reverse().find((i) => i.kind !== 'progress') ?? p.cover;
 }
 
-function WaButton({ p, className = '' }: { p: Project; className?: string }) {
+const topics = [
+  { id: 'biaya', label: 'Estimasi biaya', ask: 'Boleh minta gambaran biaya untuk proyek serupa?' },
+  { id: 'survei', label: 'Jadwal survei', ask: 'Saya ingin menjadwalkan survei lokasi gratis.' },
+  { id: 'desain', label: 'Konsultasi desain', ask: 'Saya ingin konsultasi desain dengan gaya seperti ini.' },
+  { id: 'waktu', label: 'Lama pengerjaan', ask: 'Kira-kira berapa lama pengerjaan proyek seperti ini?' },
+] as const;
+
+const field =
+  'min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-sm placeholder:text-muted/80 focus:border-accent focus:outline-none';
+
+/** Form tanya via WA dengan pratinjau pesan ala chat WhatsApp */
+function WaComposer({ p }: { p: Project }) {
+  const [topic, setTopic] = useState<(typeof topics)[number]['id']>('biaya');
+  const [lokasi, setLokasi] = useState('');
+  const [catatan, setCatatan] = useState('');
+  const [copied, setCopied] = useState(false);
+  const t = topics.find((x) => x.id === topic) ?? topics[0];
+  const link = projectUrl(p.slug);
+  const lines = [`Halo ${siteConfig.name}, saya tertarik dengan proyek "${p.name}". ${t.ask}`];
+  if (lokasi.trim()) lines.push(`Lokasi/luas: ${lokasi.trim()}`);
+  if (catatan.trim()) lines.push(`Catatan: ${catatan.trim()}`);
+  const msg = [...lines, '', link].join('\n');
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard tidak tersedia: abaikan */
+    }
+  };
+
   return (
-    <a
-      href={buildWhatsAppLink(projectMessage(p.name, p.slug))}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-wa px-6 font-medium text-white transition hover:brightness-110 ${className}`}
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="currentColor">
-        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z" />
-      </svg>
-      Tanya proyek ini via WhatsApp
-      <span className="sr-only"> (tab baru)</span>
-    </a>
+    <div className="mt-8">
+      <div className="rounded-[1.25rem] border border-line bg-surface-2/50 p-4 sm:p-5">
+        <p className="eyebrow">Mau tanya apa?</p>
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Topik pertanyaan">
+          {topics.map((x) => (
+            <button
+              key={x.id}
+              type="button"
+              aria-pressed={topic === x.id}
+              onClick={() => setTopic(x.id)}
+              className="min-h-10 rounded-full border border-line bg-surface px-4 text-xs font-medium transition hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-ink"
+            >
+              {x.label}
+            </button>
+          ))}
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <label>
+            <span className="sr-only">Lokasi atau luas lahan (opsional)</span>
+            <input value={lokasi} onChange={(e) => setLokasi(e.target.value)} placeholder="Lokasi / luas (opsional)" maxLength={80} className={field} />
+          </label>
+          <label>
+            <span className="sr-only">Catatan (opsional)</span>
+            <input value={catatan} onChange={(e) => setCatatan(e.target.value)} placeholder="Catatan (opsional)" maxLength={120} className={field} />
+          </label>
+        </div>
+
+        {/* Pratinjau pesan */}
+        <div className="mt-4 overflow-hidden rounded-xl border border-line">
+          <div className="flex items-center gap-3 bg-[#075e54] px-4 py-2.5 text-white">
+            <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-white/20 text-xs font-semibold">
+              C
+            </span>
+            <p className="text-xs">
+              <span className="font-semibold">{siteConfig.name}</span>
+              <span className="text-white/70"> · pratinjau pesan</span>
+            </p>
+          </div>
+          <div className="bg-[#efeae2] p-3 sm:p-4" aria-live="polite">
+            <p className="ml-auto max-w-[95%] rounded-lg rounded-tr-none bg-[#d9fdd3] px-3 py-2 text-xs leading-relaxed whitespace-pre-line break-words text-[#111b21] shadow-sm">
+              {msg}
+              <span aria-hidden="true" className="mt-1 block text-right text-[10px] text-[#53bdeb]">
+                ✓✓
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-[3fr_2fr]">
+        <a
+          href={buildWhatsAppLink(msg)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-accent px-6 text-sm font-medium text-accent-ink transition hover:brightness-110"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="currentColor">
+            <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z" />
+          </svg>
+          Kirim via WhatsApp
+          <span className="sr-only"> (tab baru)</span>
+        </a>
+        <button
+          type="button"
+          onClick={copy}
+          className="min-h-12 rounded-full border border-line px-5 text-sm font-medium transition hover:bg-surface-2"
+        >
+          <span aria-live="polite">{copied ? 'Link tersalin ✓' : 'Salin link proyek'}</span>
+        </button>
+      </div>
+      <p className="mt-3 text-xs leading-relaxed text-muted">
+        Konsultasi & survei lokasi gratis. Data proyek dummy, foto ilustrasi Unsplash.
+      </p>
+    </div>
   );
 }
 
@@ -171,10 +266,7 @@ function ProjectModal({ p, onClose }: { p: Project | null; onClose: () => void }
             </div>
           )}
 
-          <div className="mt-auto pt-8">
-            <WaButton p={p} className="w-full" />
-            <p className="mt-3 text-center text-xs text-muted">Data proyek dummy · foto ilustrasi Unsplash</p>
-          </div>
+          <WaComposer p={p} />
         </div>
       </div>
     </dialog>
