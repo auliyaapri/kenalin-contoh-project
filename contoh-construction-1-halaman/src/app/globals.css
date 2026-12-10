@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+
+/*
+ * Palet hangat & tenang: latar luar abu-sage, "kertas" krem, aksen cokelat kayu, pita gelap espresso.
+ * Teks putih di atas cokelat aksen: kontras ± 6.5:1.
+ */
+:root {
+  color-scheme: light;
+  --outer: #d9dfdc;
+  --background: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #ece8e0;
+  --foreground: #23211f;
+  --muted: #625d57;
+  --line: rgb(35 33 31 / 0.12);
+  --accent: #7a5640;
+  --accent-ink: #ffffff;
+  --accent-soft: #efe6dd;
+  --night: #2a2725;
+  --night-2: #363230;
+}
+
+@theme inline {
+  --color-outer: var(--outer);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-wa: #1f7a45;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+/* Layar besar (2K/4K): semua ukuran rem ikut membesar agar tidak tampak kecil */
+@media (min-width: 2200px) {
+  html {
+    font-size: 125%;
+  }
+}
+@media (min-width: 3200px) {
+  html {
+    font-size: 160%;
+  }
+}
+
+body {
+  background: var(--outer);
+  color: var(--foreground);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Label kecil di atas judul section */
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Lebar konten di dalam "bingkai" halaman */
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 88rem;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .wrap {
+    padding-inline: 1.75rem;
+  }
+}
+@media (min-width: 1280px) {
+  .wrap {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* FAQ: ikon plus berputar saat dibuka */
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Kartu: gerak halus saat hover */
+.lift {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+  }
+  .zoom-img img {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .zoom-img:hover img {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(31 122 69 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgb(31 122 69 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(31 122 69 / 0);
+  }
+}
+
+.wa-pulse {
+  animation: wa-pulse 2.4s infinite;
+}
+.animate-in {
+  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) backwards;
+}
+.fade-swap {
+  animation: fade-in 0.5s ease;
+}
+
+.reveal-ready .reveal:not(.is-visible) {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

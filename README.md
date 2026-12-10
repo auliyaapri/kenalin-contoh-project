@@ -6,6 +6,7 @@ adalah data karangan; foto dari Unsplash (lisensi gratis).
 | Folder | Isi |
 | --- | --- |
 | `contoh-construction-web/` | Contoh website kontraktor "Contoh Construction" (5 halaman) |
+| `contoh-construction-1-halaman/` | Versi satu halaman "Contoh Construction", tema krem-cokelat |
 | `contoh-furniture/` | Contoh website katalog furnitur "Contoh Furniture" |
 
 Tiap folder adalah project sendiri: `cd <folder>`, `npm install`, `npm run build`.
