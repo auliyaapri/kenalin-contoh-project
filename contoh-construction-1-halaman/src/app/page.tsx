@@ -1,10 +1,9 @@
-import Image from 'next/image';
 import { Approach } from '@/components/Approach';
+import { HeroSwitcher } from '@/components/HeroSwitcher';
 import { WhatsAppIcon } from '@/components/icons';
 import { JsonLd } from '@/components/JsonLd';
 import { ProjectsBand } from '@/components/ProjectsBand';
 import { faqs } from '@/data/faq';
-import { projects } from '@/data/projects';
 import { services } from '@/data/services';
 import { site } from '@/data/site';
 import { siteConfig } from '@/lib/config';
@@ -15,94 +14,6 @@ const Arrow = () => (
     <path d="M3 8h10M9 4l4 4-4 4" />
   </svg>
 );
-
-function Hero() {
-  const mini = ['rumah-modern-minimalis', 'interior-ruang-keluarga'] as const;
-  const miniList = mini
-    .map((slug) => projects.find((p) => p.slug === slug)!)
-    .map((p) => ({ p, img: p.images[p.slug === 'rumah-modern-minimalis' ? 2 : 0] ?? p.cover }));
-
-  return (
-    <section id="beranda">
-      <div className="relative isolate overflow-hidden bg-night">
-        <Image
-          src="/images/proyek/rumah-modern-minimalis/02.webp"
-          alt="Rumah modern dua lantai dengan kaca besar saat senja"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-10 object-cover object-[70%_center]"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/35 to-black/5" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
-
-        <div className="wrap flex min-h-[calc(100svh-4.5rem)] flex-col justify-between gap-12 py-10 text-white sm:py-14 lg:min-h-[40rem]">
-          <div className="max-w-2xl pt-6 sm:pt-10">
-            <h1 className="animate-in font-display text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-6xl xl:text-7xl">
-              Rumah yang dibangun untuk ditinggali, bukan sekadar dilihat
-            </h1>
-            <p
-              className="animate-in mt-6 max-w-md text-base leading-relaxed text-white/80 sm:text-lg"
-              style={{ '--delay': '120ms' } as React.CSSProperties}
-            >
-              Kami merancang dan membangun hunian modern di {site.area}, menyesuaikan gaya hidup dan budget Anda.
-            </p>
-            <div className="animate-in mt-8 flex flex-wrap gap-3" style={{ '--delay': '220ms' } as React.CSSProperties}>
-              <a
-                href="#proyek"
-                className="inline-flex min-h-12 items-center gap-3 rounded-full bg-accent px-6 text-sm font-medium text-accent-ink transition hover:brightness-110"
-              >
-                Lihat proyek <Arrow />
-              </a>
-              <a
-                href={buildWhatsAppLink(generalMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 text-sm font-medium backdrop-blur-sm transition hover:bg-white hover:text-night"
-              >
-                Konsultasi gratis
-                <span className="sr-only"> lewat WhatsApp (tab baru)</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <ul className="flex max-w-md flex-wrap gap-2" aria-label="Layanan kami">
-              {services.map((s) => (
-                <li key={s.id}>
-                  <a
-                    href="#layanan"
-                    className="inline-flex min-h-9 items-center rounded-full bg-white/15 px-4 text-xs font-medium backdrop-blur-md transition hover:bg-white/30 sm:text-sm"
-                  >
-                    {s.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="grid gap-3 sm:grid-cols-2 lg:w-[30rem] xl:w-[34rem]">
-              {miniList.map(({ p, img }) => (
-                <a
-                  key={p.slug}
-                  href={`#proyek-${p.slug}`}
-                  aria-label={`Lihat detail ${p.name}`}
-                  className="lift flex items-center gap-4 rounded-2xl bg-background p-2.5 pr-4 text-foreground"
-                >
-                  <span className="relative size-20 shrink-0 overflow-hidden rounded-xl">
-                    <Image src={img.thumb} alt="" fill sizes="80px" className="object-cover" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm leading-snug font-semibold">{p.name}</span>
-                    <span className="mt-2 block text-xs text-muted">{p.location}</span>
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function Services() {
   return (
@@ -217,7 +128,7 @@ function Contact() {
                     <a
                       href={r.href}
                       {...(r.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      className="underline decoration-foreground/25 underline-offset-4 hover:decoration-accent"
+                      className="inline-flex min-h-11 items-center underline decoration-foreground/25 underline-offset-4 hover:decoration-accent"
                     >
                       {r.value}
                     </a>
@@ -268,7 +179,7 @@ export default function Home() {
           areaServed: site.areaDetail,
         }}
       />
-      <Hero />
+      <HeroSwitcher />
       <Approach />
       <ProjectsBand />
       <Services />

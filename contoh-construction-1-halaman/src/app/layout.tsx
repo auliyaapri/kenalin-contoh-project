@@ -43,11 +43,21 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: '#f6f4ef' };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6f4ef' },
+    { media: '(prefers-color-scheme: dark)', color: '#161413' },
+  ],
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${heading.variable} ${body.variable}`}>
+    <html lang="id" className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Sengaja sinkron agar tema terpasang sebelum halaman digambar; file kecil & lokal */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/theme-init.js" />
+      </head>
       <body className="font-sans antialiased">
         <a
           href="#konten"

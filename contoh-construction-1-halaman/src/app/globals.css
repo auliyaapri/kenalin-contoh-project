@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Mode gelap mengikuti atribut data-theme di <html> (dipasang public/theme-init.js) */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 /*
  * Palet hangat & tenang: latar luar abu-sage, "kertas" krem, aksen cokelat kayu, pita gelap espresso.
  * Teks putih di atas cokelat aksen: kontras ± 6.5:1.
@@ -18,6 +21,23 @@
   --accent-soft: #efe6dd;
   --night: #2a2725;
   --night-2: #363230;
+}
+
+/* Mode gelap: espresso hangat, aksen cokelat dibuat lebih terang agar tetap terbaca */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --outer: #121110;
+  --background: #161413;
+  --surface: #201d1b;
+  --surface-2: #2b2724;
+  --foreground: #f1ece6;
+  --muted: #b3aaa1;
+  --line: rgb(241 236 230 / 0.12);
+  --accent: #c4936f;
+  --accent-ink: #1a1512;
+  --accent-soft: #241f1b;
+  --night: #0d0c0b;
+  --night-2: #1d1a18;
 }
 
 @theme inline {
@@ -58,6 +78,9 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
 }
 
 ::selection {

@@ -2,7 +2,7 @@
 // File eksternal (bukan inline) supaya aman untuk CSP script-src 'self'.
 (function () {
   try {
-    var t = localStorage.getItem('akaa-theme');
+    var t = localStorage.getItem('contoh-theme');
     if (t !== 'light' && t !== 'dark') {
       t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }

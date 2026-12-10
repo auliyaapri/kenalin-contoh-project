@@ -190,7 +190,7 @@ function ProjectModal({ p, onClose }: { p: Project | null; onClose: () => void }
                     key={s}
                     type="button"
                     onClick={() => go(s)}
-                    className="grid size-11 place-items-center rounded-full bg-white/90 text-foreground transition hover:bg-white"
+                    className="grid size-11 place-items-center rounded-full bg-white/90 text-[#23211f] transition hover:bg-white"
                   >
                     <span className="sr-only">{s < 0 ? 'Foto sebelumnya' : 'Foto berikutnya'}</span>
                     <span aria-hidden="true">{s < 0 ? '←' : '→'}</span>
@@ -280,7 +280,7 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: (slug: string) => void
       <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 90vw" className="object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
       <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-        <span className="rounded-full bg-white/85 px-3 py-1 text-xs font-medium text-foreground backdrop-blur">
+        <span className="rounded-full bg-white/85 px-3 py-1 text-xs font-medium text-[#23211f] backdrop-blur">
           {typeLabel[p.workType]}
         </span>
         {p.status === 'berjalan' && (

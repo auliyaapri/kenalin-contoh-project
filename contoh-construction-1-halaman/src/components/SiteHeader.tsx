@@ -3,6 +3,7 @@
 // Header satu halaman: link ke section (#anchor), sticky, menu HP berupa panel.
 import { useEffect, useState } from 'react';
 import { Logo } from './Logo';
+import { ThemeToggle } from './ThemeToggle';
 import { navLinks } from '@/data/site';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
@@ -55,6 +56,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <a
             href={buildWhatsAppLink(generalMessage)}
             target="_blank"
