@@ -48,7 +48,7 @@ export type Promo = {
 };
 
 export type Service = {
-  id: string;
+  id: 'bangun-rumah' | 'renovasi' | 'interior' | 'taman' | 'material';
   name: string;
   description: string;
   points: readonly string[];

@@ -3,61 +3,11 @@ import { HeroSwitcher } from '@/components/HeroSwitcher';
 import { WhatsAppIcon } from '@/components/icons';
 import { JsonLd } from '@/components/JsonLd';
 import { ProjectsBand } from '@/components/ProjectsBand';
+import { ServicesSection } from '@/components/ServicesSection';
 import { faqs } from '@/data/faq';
-import { services } from '@/data/services';
 import { site } from '@/data/site';
 import { siteConfig } from '@/lib/config';
-import { buildWhatsAppLink, generalMessage, serviceMessage } from '@/lib/whatsapp';
-
-const Arrow = () => (
-  <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6">
-    <path d="M3 8h10M9 4l4 4-4 4" />
-  </svg>
-);
-
-function Services() {
-  return (
-    <section id="layanan" className="wrap py-20 sm:py-28">
-      <div className="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="eyebrow">Layanan</p>
-          <h2 className="mt-4 max-w-xl font-display text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl xl:text-5xl">
-            Satu tim untuk seluruh kebutuhan rumah Anda
-          </h2>
-        </div>
-        <p className="max-w-sm leading-relaxed text-muted">
-          Free konsultasi, free survei lokasi, dan RAB transparan untuk setiap layanan.
-        </p>
-      </div>
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-5" data-stagger>
-        {services.map((s, i) => (
-          <li key={s.id} className="reveal flex flex-col rounded-[1.5rem] bg-surface p-6">
-            <span className="text-sm text-muted tabular-nums">0{i + 1}</span>
-            <h3 className="mt-8 font-display text-xl font-semibold">{s.name}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{s.description}</p>
-            <ul className="mt-5 space-y-1.5 text-sm">
-              {s.points.map((pt) => (
-                <li key={pt} className="flex gap-2">
-                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
-                  {pt}
-                </li>
-              ))}
-            </ul>
-            <a
-              href={buildWhatsAppLink(serviceMessage(s.name))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-auto flex min-h-11 items-center justify-between pt-6 text-sm font-medium text-accent hover:underline"
-            >
-              Tanya layanan ini <Arrow />
-              <span className="sr-only"> lewat WhatsApp (tab baru)</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
+import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
 function Faq() {
   return (
@@ -182,7 +132,7 @@ export default function Home() {
       <HeroSwitcher />
       <Approach />
       <ProjectsBand />
-      <Services />
+      <ServicesSection />
       <Faq />
       <Contact />
     </>
