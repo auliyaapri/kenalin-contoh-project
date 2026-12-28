@@ -1,0 +1,293 @@
+@import 'tailwindcss';
+
+/*
+ * Palet dari lokasi proyek: beton, bata merah, dan meteran kuning.
+ * Terang = bawaan, gelap = pilihan pengunjung (atribut data-theme di <html>, lihat public/theme-init.js).
+ * Kelas .theme-dark memaksa palet gelap di area tertentu (teks di atas foto/video).
+ */
+:root {
+  color-scheme: light;
+  --background: #e6e4de;
+  --surface: #dad7cf;
+  --surface-2: #cbc7bd;
+  --foreground: #211c17;
+  --muted: #574f46;
+  --accent: #97371a;
+  --accent-strong: #762811;
+  --sage: #0c5f49;
+  --tanah: #b5a48c;
+  --line: rgb(33 28 23 / 0.17);
+}
+:root[data-theme='dark'],
+.theme-dark {
+  color-scheme: dark;
+  --background: #1b1815;
+  --surface: #25211d;
+  --surface-2: #322d28;
+  --foreground: #f1ece4;
+  --muted: #b9afa3;
+  --accent: #ec9270;
+  --accent-strong: #f7b197;
+  --sage: #6fcdaa;
+  --tanah: #54463a;
+  --line: rgb(241 236 228 / 0.16);
+}
+
+.theme-dark {
+  color: var(--foreground);
+}
+
+/* Transisi halus saat ganti tema (hanya warna) */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    color 0.5s ease !important;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-sage: var(--sage);
+  --color-line: var(--line);
+  --color-meteran: #f3c22b;
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+/* ---------- Animasi ---------- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgb(37 211 102 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(37 211 102 / 0);
+  }
+}
+
+/* Animasi masuk saat halaman dibuka (hero) */
+.animate-in {
+  animation: fade-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.animate-wa-pulse {
+  animation: wa-pulse 2.4s ease-out infinite;
+}
+
+/*
+ * Muncul saat di-scroll (dipicu RevealObserver).
+ * Varian: .reveal (naik), + .reveal-left / .reveal-right / .reveal-zoom / .reveal-blur.
+ * Memakai animation (bukan transition) agar tidak bentrok dengan efek hover.
+ */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-72px);
+  }
+}
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translateX(72px);
+  }
+}
+@keyframes reveal-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+@keyframes reveal-blur {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(24px);
+  }
+}
+
+.reveal-ready .reveal:not(.is-visible) {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: reveal-up 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+.reveal.reveal-left.is-visible {
+  animation-name: reveal-left;
+}
+.reveal.reveal-right.is-visible {
+  animation-name: reveal-right;
+}
+.reveal.reveal-zoom.is-visible {
+  animation-name: reveal-zoom;
+}
+.reveal.reveal-blur.is-visible {
+  animation-name: reveal-blur;
+}
+
+/* Gambar yang tersingkap seperti tirai */
+@keyframes curtain {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.reveal.reveal-curtain.is-visible {
+  animation-name: curtain;
+  animation-duration: 1.3s;
+}
+
+/* Hormati pengguna yang meminta gerakan minimal */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Layar sangat lebar (monitor besar & TV): naikkan ukuran dasar supaya layout berbasis rem
+   ikut membesar proporsional, bukan tampak kecil di tengah layar. */
+@media (min-width: 1920px) {
+  html {
+    font-size: 17px;
+  }
+}
+@media (min-width: 2400px) {
+  html {
+    font-size: 19px;
+  }
+}
+@media (min-width: 3200px) {
+  html {
+    font-size: 24px;
+  }
+}
+
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 92rem;
+  padding-inline: clamp(0.75rem, 4vw, 2.5rem);
+}
+
+/* Meteran: penggeser tahap di Beranda */
+.meteran {
+  background:
+    repeating-linear-gradient(90deg, #211c17 0 1.5px, transparent 1.5px 10%) 0 0 / 100% 46%
+      no-repeat,
+    repeating-linear-gradient(90deg, rgb(33 28 23 / 0.75) 0 1px, transparent 1px 2%) 0 0 / 100% 26%
+      no-repeat,
+    #f3c22b;
+}
+.geser-meteran {
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+.geser-meteran:focus-visible {
+  outline: none;
+}
+.geser-meteran::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.9rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: linear-gradient(90deg, transparent 47%, #f3c22b 47% 53%, transparent 53%), #211c17;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
+}
+.geser-meteran::-moz-range-thumb {
+  width: 1.9rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: linear-gradient(90deg, transparent 47%, #f3c22b 47% 53%, transparent 53%), #211c17;
+}
+.geser-meteran:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--foreground);
+  outline-offset: 2px;
+}
+.geser-meteran:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--foreground);
+  outline-offset: 2px;
+}
+input[type='range'].ukuran {
+  accent-color: var(--accent);
+  height: 2.75rem;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* Bingkai baja tipis di foto, dengan garis kuning meteran di bawahnya */
+.bingkai {
+  border: 1px solid var(--line);
+  border-bottom: 5px solid #f3c22b;
+}
+
+/* Mode gelap: garis tepi terang supaya kenop meteran tetap terlihat */
+:root[data-theme='dark'] .geser-meteran::-webkit-slider-thumb {
+  border: 2px solid #f1ece4;
+}
+:root[data-theme='dark'] .geser-meteran::-moz-range-thumb {
+  border: 2px solid #f1ece4;
+}

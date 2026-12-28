@@ -1,0 +1,79 @@
+# kategori | slug | nama | foto Unsplash (nomor foto, yang pertama = sampul) | keterangan
+rumah | rumah-tropis-limasan | Rumah Tropis Atap Limasan | 1719887805632-de5be825f72b | Dua massa bangunan dengan atap limasan, dinding batu alam, dan kaca lebar ke halaman.
+rumah | rumah-dua-lantai-kolam | Rumah Dua Lantai & Kolam | 1730382186479-20d2e2c4b58f | Atap menjulur lebar menaungi teras, dengan ruang keluarga yang terbuka ke kolam.
+rumah | rumah-fasad-abu | Rumah Fasad Bingkai Abu | 1721815693498-cc28507c0ba2 | Bingkai abu tua di lantai atas, kisi kayu, dan pagar rendah di depan.
+rumah | rumah-kaca-lebar | Rumah Kaca Lebar | 1748063578185-3d68121b11ff | Dua lantai berdinding kaca dengan bidang putih yang melayang di atasnya.
+rumah | rumah-satu-lantai-dak | Rumah Satu Lantai Atap Dak | 1790213680570-79cb3f02d4d2 | Tampak depan mendatar dengan carport, taman kering, dan aksen kayu.
+rumah | rumah-modern-krem | Rumah Modern Krem | 1759369484998-eef1942f27e7 | Dua lantai warna krem dengan carport untuk dua mobil.
+rumah | rumah-void-kayu | Rumah Dinding Kayu Tinggi | 1796152481652-6614cb496c1b 1796152481054-268a62811dfd | Dinding kayu setinggi dua lantai di samping jendela besar.
+rumah | villa-halaman-luas | Villa Satu Lantai | 1706808849780-7a04fbac83ef 1706808849777-96e0d7be3bb7 | Ruang-ruang berderet menghadap kolam dan halaman rumput.
+rumah | rumah-putih-kolam | Rumah Putih Tepi Kolam | 1613977257363-707ba9348227 | Serba putih, teras beratap di lantai bawah dan balkon kaca di atas.
+rumah | rumah-bata-ekspos | Rumah Bata & Beton | 1580587771525-78b9dba3b914 | Dinding bata terang dipadu pelat beton putih yang menjorok.
+rumah | rumah-carport-kayu | Rumah Carport Kayu | 1760067538022-8ef8739b1b18 | Carport kayu besar menyambung ke pintu masuk berdinding batu.
+rumah | rumah-kisi-kayu | Rumah Kisi Kayu | 1766603636502-99ac1abcb6c7 | Lantai atas dibungkus kisi kayu, lantai bawah beton dan batu.
+rumah | rumah-kolam-samping | Rumah dengan Kolam Samping | 1512917774080-9991f1c4c750 | Satu lantai beratap datar dengan kolam memanjang di sisi rumah.
+rumah | rumah-halaman-tengah | Rumah Halaman Tengah | 1783125127199-860da9744dcc | Bangunan mengelilingi kolam dan halaman, semua ruang dapat cahaya.
+gedung | kantor-kaca-lengkung | Kantor Kaca Lengkung | 1621831337128-35676ca30868 | Fasad kaca melengkung dengan garis lantai yang tegas.
+gedung | kantor-tiga-lantai | Kantor Sudut | 1543892607-04657ef3a279 | Panel beton krem dan kaca gelap di gedung bertingkat rendah.
+gedung | gudang-baja | Gudang Rangka Baja | 1766793110924-98e05b48eadc | Gudang dinding metal dengan pintu gulung dan ventilasi samping.
+gedung | kafe-teras | Kafe dengan Teras | 1779442563698-11fad08a733e | Bangunan kafe satu lantai dengan area duduk di luar.
+gedung | kantor-malam | Kantor Fasad Lampu | 1645497781181-d6684ebd1863 | Kisi logam dengan lampu tersembunyi yang menyala malam hari.
+gedung | gedung-fasad-kotak | Gedung Fasad Kotak | 1595273022710-5137700193f2 | Bingkai jendela tebal berulang di setiap lantai.
+gedung | menara-taman | Gedung dengan Taman Depan | 1622746908635-b825a84939e4 | Sirip logam tegak di fasad, taman dan tempat duduk di bawahnya.
+gedung | kantor-fasad-lipat | Kantor Fasad Lipat | 1623051786552-e46ef84e6c07 | Bidang kaca yang dilipat supaya setiap ruang dapat pandangan.
+gedung | gudang-unit | Gudang Unit Sewa | 1790707844411-ba28e74b2d76 | Deretan unit dengan pintu gulung dan halaman batu pecah.
+gedung | gudang-bongkar-muat | Gudang Bongkar Muat | 1780367261654-45395777b560 | Gudang dengan pintu dok sejajar untuk truk.
+renovasi | bongkar-dinding | Bongkar Dinding Dalam | 1517581177682-a085bb7ffb15 | Dinding lama dibuka untuk menyatukan dua ruang.
+renovasi | penyangga-sementara | Penyangga Sementara | 1634586648651-f1fb9ec10d90 | Tiang besi menahan lantai atas selama dinding lama dibongkar.
+renovasi | renovasi-dapur | Renovasi Dapur | 1618832515490-e181c4794a45 | Kabinet baru dilindungi plastik selama pekerjaan lain berjalan.
+renovasi | aci-dinding | Aci & Kompon Dinding | 1768839725085-829e6ac7ac26 | Permukaan dinding diratakan sebelum dicat.
+renovasi | perbaikan-jendela | Perbaikan Kusen Jendela | 1786204697642-328c597b6f05 | Kusen dihaluskan dan dirapikan sebelum pengecatan.
+renovasi | ganti-lantai | Ganti Lantai Kayu | 1674649207083-281c2517ab49 | Papan lantai baru dipasang di sepanjang lorong.
+renovasi | kamar-lama | Kamar Lama Sebelum Renovasi | 1444419988131-046ed4e5ffd6 | Kondisi awal: cat mengelupas dan lantai kosong.
+renovasi | panel-dinding | Pasang Panel Dinding | 1783587354630-3300699c053c | Lapisan panel di dinding sebelum penutup akhir dipasang.
+renovasi | cat-ulang | Cat Ulang Ruangan | 1599619585752-c3edb42a414c | Persiapan alat cat untuk ruang dalam.
+renovasi | cek-gambar-kerja | Cek Gambar di Lokasi | 1772442198624-4fc4d7281e89 | Gambar kerja dicocokkan dengan kondisi rumah yang sebenarnya.
+interior | dapur-kayu-hitam | Dapur Kayu & Hitam | 1632583824020-937ae9564495 1622372738946-62e02505feb3 | Kabinet gelap dan kayu dengan meja bar di tengah.
+interior | ruang-keluarga-abu | Ruang Keluarga Abu | 1724582586529-62622e50c0b3 | Ruang lebar dengan pintu kaca geser ke taman.
+interior | kamar-mandi-kisi | Kamar Mandi Kisi Kayu | 1631889993959-41b4e9c6e3c5 | Keramik abu, bak mandi, dan panel kisi kayu di dinding.
+interior | dapur-marmer | Dapur Meja Marmer | 1785535573585-8f962fa3cda5 | Meja tengah bermotif marmer dengan sudut miring.
+interior | tangga-railing-kaca | Tangga Railing Kaca | 1695624825974-96fa958f2be6 | Pagar tangga kaca dengan pegangan kayu.
+interior | dinding-tv-gelap | Dinding TV Gelap | 1663811397219-c572550dffc5 | Panel gelap setinggi plafon dengan rak berlampu.
+interior | kamar-mandi-batu | Kamar Mandi Nuansa Batu | 1763485956310-55f3c0e822d5 1763485956292-7b9bed7b3c10 | Wastafel batu di atas lemari kayu gantung.
+interior | dapur-kayu-terang | Dapur Kayu Terang | 1512916194211-3f2b7f5f7de3 | Kabinet kayu dari lantai ke plafon dengan meja masak di tengah.
+interior | dapur-bar-kecil | Dapur dengan Meja Bar | 1759147960461-b74a7e9a75d4 | Dapur memanjang dengan rak terbuka dan dua kursi bar.
+interior | kamar-mandi-putih | Kamar Mandi Putih | 1771681278369-e2a5480b8c29 | Marmer putih dengan keran dan bingkai cermin warna kuningan.
+interior | tangga-tembok | Tangga Tembok | 1601993957728-1e56ab70c5a8 | Tangga menyatu dengan dinding, tanpa railing yang menonjol.
+interior | dapur-letter-l | Dapur Letter L | 1588854337236-6889d631faa8 | Kabinet abu dan biru dengan lampu di bawah lemari atas.
+interior | kamar-mandi-lengkung | Kamar Mandi Lengkung | 1781344334947-60c704bafd51 | Dinding keramik panjang, dua wastafel, dan bak mandi lepas.
+interior | dapur-hitam-ringkas | Dapur Hitam Ringkas | 1663811396777-05505d999151 | Satu dinding dapur hitam dengan lampu tersembunyi.
+interior | dapur-abu-luas | Dapur Abu Luas | 1602028915047-37269d1a73f7 | Meja tengah panjang dan kabinet dua warna.
+interior | kamar-mandi-kaca | Kamar Mandi Sekat Kaca | 1638799869566-b17fa794c4de | Pancuran bersekat kaca, terpisah dari area kering.
+taman | pergola-deck | Pergola & Dek Kayu | 1769503236428-7773271074cf | Pergola kayu di atas dek dengan meja makan luar.
+taman | kanopi-kisi-besi | Kanopi Kisi Besi | 1696846912973-3233cc80bf86 1696846912293-9a8013e17403 | Kanopi besi hitam dengan kisi atap di pojok taman.
+taman | kolam-teras-kayu | Kolam & Teras Kayu | 1602774895672-b553538bceb9 | Kolam bertingkat bersebelahan dengan lantai kayu dan pergola.
+taman | teras-kayu-beratap | Teras Kayu Beratap | 1766603636766-1f4662469448 1766603636772-52b1273c655d | Lantai kayu dengan atap anyaman yang menyaring cahaya.
+taman | jalur-samping | Jalur Samping Rumah | 1660361339525-643f7d6eed6b | Jalur batu, rumput, dan tembok batu alam di sisi rumah.
+taman | gazebo-jalan-bata | Gazebo & Jalan Setapak | 1675328658569-18baaaae3aca | Gazebo atap limas dengan jalur paving.
+taman | teras-kuda-kuda | Teras Kuda-kuda Ekspos | 1783927409957-95ccd8261d01 | Atap teras dengan rangka kayu yang sengaja diperlihatkan.
+taman | gazebo-lampu | Gazebo Malam | 1527359443443-84a48aec73d2 | Gazebo kayu dengan tirai dan lampu gantung.
+taman | kolam-batu-alam | Kolam Tepi Batu Alam | 1787237876710-286560d4ff2f | Kolam renang dengan lantai batu alam di sekelilingnya.
+taman | taman-rumput | Taman Rumput & Semak | 1636301587190-88cbb412fea0 | Hamparan rumput dengan semak rendah di depan rumah.
+taman | taman-batu | Taman Batu | 1606485555787-4f97e700eff3 | Batu besar, semak yang dipangkas bulat, dan pondok kecil.
+taman | pergola-tepi-laut | Pergola Terbuka | 1530491396055-5aca4203edbf | Pergola gelap di pelataran beton yang lapang.
+struktur | pondasi-galian | Galian & Besi Pondasi | 1796245004164-0034773fb85e | Galian jalur pondasi dengan rangka besi di dasarnya.
+struktur | pembesian-lantai | Pembesian Pelat Lantai | 1504307651254-35680f356dfd | Besi disusun di atas bekisting sebelum pengecoran.
+struktur | pengecoran-dak | Pengecoran Dak | 1774931363306-5a896cd4dd02 | Beton diratakan di atas anyaman besi.
+struktur | dinding-bata-ringan | Pasangan Dinding Blok | 1701850009190-2859ba2aeea6 | Blok dinding disusun dengan adukan di setiap siar.
+struktur | tambah-lantai | Tambah Lantai | 1593786267440-550458cc882a | Dinding lantai dua naik dengan perancah di sekelilingnya.
+struktur | bangunan-empat-lantai | Bangunan Empat Lantai | 1621511075938-f03482369feb | Rangka beton dan dinding terpasang, perancah masih berdiri.
+struktur | rangka-dinding-kayu | Rangka Dinding Kayu | 1587582423116-ec07293f0395 | Rangka dinding dipasang di lantai atas.
+struktur | rangka-gudang-baja | Rangka Gudang Baja | 1649587345666-0f4ad68aa723 | Portal baja berdiri, alat berat masih bekerja di lokasi.
+struktur | dinding-bata-merah | Pasangan Bata Merah | 1704005445445-2747074be8ac | Adukan ditebar di atas bata sebelum lapis berikutnya.
+struktur | rangka-besi-kolom | Rangka Besi Kolom | 1530863506128-dc9eb5c3e0fc | Besi utama dan sengkang yang sudah terikat.
+struktur | kolom-dan-balok | Kolom & Balok Beton | 1788722785043-858b6b32a769 | Rangka beton selesai dicor, besi sambungan masih terlihat.
+struktur | cor-ready-mix | Cor Beton Ready Mix | 1574757987642-5755f0839101 | Beton dituang dari talang truk mixer.
+struktur | pasang-rangka-atap | Pasang Rangka Atap Baja | 1662120399978-738d233edbec | Pekerja di atas alat angkat memasang rangka atap bentang lebar.
+struktur | kuda-kuda-baja | Kuda-kuda Baja | 1651150538399-3bd977cb30c0 | Rangka atap baja dengan cat dasar merah.
+struktur | struktur-bertingkat | Struktur Bertingkat | 1720278516199-55256b5040ef | Bekisting dan perancah di gedung yang sedang naik lantai.
+struktur | gedung-tower-crane | Gedung dengan Tower Crane | 1644221150167-fb4fafa7f411 | Struktur gedung tinggi yang masih dalam pengerjaan.

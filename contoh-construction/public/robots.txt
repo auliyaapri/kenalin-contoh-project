@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://porto-contoh-construction.vercel.app/sitemap.xml
