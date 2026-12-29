@@ -1,6 +1,6 @@
 'use client';
 
-// Pembuka Beranda: rumah 3D yang terbangun dari pondasi sampai finishing. Meteran di bawah mengatur tahapnya,
+// Bagian rancang di Beranda: rumah 3D yang terbangun dari pondasi sampai finishing. Meteran di bawah mengatur tahapnya,
 // kartu di samping mengatur ukuran, lantai, dan atap. Pilihannya dikirim lewat WhatsApp.
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
@@ -26,7 +26,8 @@ const pilihan =
   'relative inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md border border-line px-2 text-center text-[0.95rem] leading-tight font-semibold transition hover:border-foreground/50 disabled:opacity-40 has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-3 has-focus-visible:outline-accent';
 const AKHIR = tahapan.length;
 
-export function HeroRumah() {
+export function RumahTigaD() {
+  const bagian = useRef<HTMLElement>(null);
   const wadah = useRef<HTMLDivElement>(null);
   const kosong = useRef<HTMLDivElement>(null);
   const alat = useRef<RumahTahap | null>(null);
@@ -78,34 +79,67 @@ export function HeroRumah() {
     const hash = () => {
       if (!dariLink()) return;
       alat.current?.keTahap(AKHIR);
-      window.scrollTo({ top: 0 });
+      bagian.current?.scrollIntoView();
     };
     window.addEventListener('hashchange', hash);
 
-    import('@/lib/rumah3d')
-      .then(({ RumahTahap }) => {
-        if (batal) return;
-        // Kanvas baru tiap kali dipasang, karena konteks WebGL-nya dilepas saat pindah halaman
-        const kanvas = document.createElement('canvas');
-        kanvas.className = 'absolute inset-0 size-full';
-        const a = new RumahTahap(kanvas, () => {}, setMaju);
-        el.append(kanvas);
-        alat.current = a;
-        const langsung = dariLink();
-        a.bangun(pilih.current);
-        tema();
-        ukur();
-        setStatus('siap');
-        // Sekali jalan dari pondasi sampai jadi; link pilihan langsung ke hasilnya
-        if (langsung) a.geser(AKHIR);
-        else a.keTahap(AKHIR, true);
-        setMaju(a.posisi);
-      })
-      .catch(() => !batal && setStatus('gagal'));
+    // Dibangun saat bagian ini benar-benar terlihat, supaya prosesnya tidak terlewat
+    let mulai = () => {};
+    const lihat = new IntersectionObserver(
+      (es) => {
+        // Beberapa laporan bisa datang sekaligus; yang terakhir = keadaan sekarang
+        if (!es.at(-1)!.isIntersecting) return;
+        lihat.disconnect();
+        mulai();
+      },
+      { rootMargin: '0px 0px -45% 0px' },
+    );
+    // Kode 3D baru diunduh saat bagian ini hampir terlihat
+    const siapkan = () =>
+      import('@/lib/rumah3d')
+        .then(({ RumahTahap }) => {
+          if (batal) return;
+          // Kanvas baru tiap kali dipasang, karena konteks WebGL-nya dilepas saat pindah halaman
+          const kanvas = document.createElement('canvas');
+          kanvas.className = 'absolute inset-0 size-full';
+          const a = new RumahTahap(kanvas, () => {}, setMaju);
+          el.append(kanvas);
+          alat.current = a;
+          const langsung = dariLink();
+          a.bangun(pilih.current);
+          tema();
+          ukur();
+          setStatus('siap');
+          // Sekali jalan dari pondasi sampai jadi; link pilihan langsung ke hasilnya
+          if (langsung) {
+            a.geser(AKHIR);
+            setMaju(a.posisi);
+            bagian.current?.scrollIntoView();
+            return;
+          }
+          mulai = () => {
+            a.keTahap(AKHIR, true);
+            setMaju(a.posisi);
+          };
+          lihat.observe(el);
+        })
+        .catch(() => !batal && setStatus('gagal'));
+    const dekat = new IntersectionObserver(
+      (es) => {
+        if (!es.at(-1)!.isIntersecting) return;
+        dekat.disconnect();
+        void siapkan();
+      },
+      { rootMargin: '900px 0px' },
+    );
+    if (bacaRumah(location.hash)) void siapkan();
+    else dekat.observe(el);
     return () => {
       batal = true;
       window.removeEventListener('hashchange', hash);
       amati.disconnect();
+      lihat.disconnect();
+      dekat.disconnect();
       amatiTema.disconnect();
       alat.current?.buang();
       alat.current = null;
@@ -146,7 +180,12 @@ export function HeroRumah() {
   ].join('\n');
 
   return (
-    <section id="beranda" className="relative -mt-16 overflow-hidden pt-16 sm:-mt-20 sm:pt-20">
+    <section
+      id="rancang"
+      ref={bagian}
+      aria-labelledby="judul-rancang"
+      className="relative scroll-mt-16 overflow-hidden py-4 sm:scroll-mt-20 lg:py-6"
+    >
       <div className="wrap grid gap-x-8 lg:grid-cols-[minmax(0,1fr)_21rem] xl:grid-cols-[minmax(0,1fr)_23rem]">
         <div className="relative min-w-0 lg:static">
           {/* Kanvas selebar layar; rumahnya menempati kotak kosong di antara teks dan kartu */}
@@ -171,11 +210,14 @@ export function HeroRumah() {
           />
           <div className="pointer-events-none relative flex min-w-0 flex-col lg:h-[clamp(36rem,calc(100svh-5rem),76rem)]">
             <div className="pt-5 sm:pt-7 lg:pt-6 xl:max-w-[19rem] 2xl:max-w-[24rem]">
-              <h1 className="font-serif text-[clamp(1.5rem,0.6rem+6.4vw,3.4rem)] leading-[1.02] font-semibold tracking-[-0.02em] text-balance [overflow-wrap:anywhere] lg:text-[clamp(2.3rem,0.7rem+2.5vw,4.6rem)]">
+              <h2
+                id="judul-rancang"
+                className="font-serif text-[clamp(1.5rem,0.6rem+6.4vw,3.4rem)] leading-[1.02] font-semibold tracking-[-0.02em] text-balance [overflow-wrap:anywhere] lg:text-[clamp(2.3rem,0.7rem+2.5vw,4.6rem)]"
+              >
                 Dari pondasi jadi rumah
-              </h1>
-              <p className="mt-3 max-w-[34rem] text-[clamp(0.98rem,0.94rem+0.25vw,1.15rem)] leading-relaxed text-foreground/85">
-                Bangun baru, renovasi, dan interior. Dimulai dari survei dan RAB yang jelas.
+              </h2>
+              <p className="mt-3 max-w-[34rem] [overflow-wrap:anywhere] text-[clamp(0.98rem,0.94rem+0.25vw,1.15rem)] leading-relaxed text-foreground/85">
+                Atur ukuran, lantai, dan atapnya, lalu lihat urutan pembangunannya.
               </p>
             </div>
             <div
@@ -278,7 +320,7 @@ function KartuRancangan({ r, ubah, mati, kabar, ulang, salin, tautan }: PropsKar
   return (
     <div className="relative min-w-0 self-center pb-10 lg:py-6">
       <div className="rounded-lg bg-surface p-4 shadow-[0_18px_40px_-24px_rgb(0_0_0/0.5)] max-[219px]:p-2 sm:p-5">
-        <h2 className="font-serif text-xl font-semibold">Rancang rumah Anda</h2>
+        <h3 className="font-serif text-xl font-semibold">Rancang rumah Anda</h3>
         <div className="mt-3 grid gap-4 sm:max-lg:grid-cols-2 sm:max-lg:gap-x-8">
           <div className="grid min-w-0 content-start gap-3">
             <div className="grid grid-cols-2 gap-x-4 max-[259px]:grid-cols-1">

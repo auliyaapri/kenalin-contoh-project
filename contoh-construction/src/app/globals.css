@@ -95,6 +95,43 @@ body {
   }
 }
 
+/* Teks berjalan */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--duration, 40s) linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Pemilih pekerjaan: foto dan teks saat pilihan berganti */
+@keyframes panggung {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+@keyframes naik {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.animate-panggung {
+  animation: panggung 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-naik {
+  animation: naik 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
 @keyframes wa-pulse {
   0% {
     box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55);

@@ -12,14 +12,8 @@ import {
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { WhatsAppIcon } from './icons';
-import {
-  fotoKarya,
-  getCategory,
-  getProduct,
-  products,
-  type CategorySlug,
-  type Product,
-} from '@/data/products';
+import { fotoKarya, getCategory, getProduct, products, type Product } from '@/data/products';
+import { lingkup } from '@/lib/lingkup';
 import { ubahSimpanan, useSimpanan } from '@/lib/simpan';
 import { buildWhatsAppLink, productMessage, productUrl } from '@/lib/whatsapp';
 
@@ -30,15 +24,6 @@ const dariHash = () =>
     : null;
 const bulat =
   'grid size-11 max-[219px]:size-10 shrink-0 place-items-center rounded-md border border-line transition hover:border-foreground';
-
-const lingkup: Record<CategorySlug, string> = {
-  rumah: 'Gambar kerja, struktur, atap, sampai finishing',
-  gedung: 'Struktur, fasad, dan instalasi',
-  renovasi: 'Bongkar, perkuatan, dan perapian',
-  interior: 'Gambar, pembuatan, dan pemasangan',
-  taman: 'Perkerasan, tanaman, dan bangunan taman',
-  struktur: 'Pondasi, beton bertulang, atau baja',
-};
 
 export function ProductModal() {
   const ref = useRef<HTMLDialogElement>(null);

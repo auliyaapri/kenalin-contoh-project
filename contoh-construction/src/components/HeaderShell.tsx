@@ -1,10 +1,13 @@
 'use client';
 
 // Header menyatu dengan halaman di atas, lalu berlatar penuh saat digulir
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 export function HeaderShell({ children }: { children: React.ReactNode }) {
   const [gulir, setGulir] = useState(false);
+  // Di Beranda header menumpang di atas foto gelap: teksnya dipaksa terang sampai halaman digulir
+  const diFoto = usePathname() === '/' && !gulir;
   useEffect(() => {
     const f = () => setGulir(window.scrollY > 24);
     f();
@@ -14,7 +17,7 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
   return (
     <header
       data-gulir={gulir}
-      className="sticky top-0 z-30 transition-[background-color,box-shadow] duration-300 data-[gulir=true]:bg-background data-[gulir=true]:shadow-[0_1px_0_var(--line)]"
+      className={`${diFoto ? 'theme-dark' : ''} sticky top-0 z-30 transition-[background-color,box-shadow] duration-300 data-[gulir=true]:bg-background data-[gulir=true]:shadow-[0_1px_0_var(--line)]`}
     >
       {children}
     </header>

@@ -1,11 +1,137 @@
-// Isi Beranda di bawah rumah 3D: foto tiap tahap, contoh pekerjaan, jenis pondasi, dan ajakan.
+// Isi Beranda: perkenalan, teks berjalan, pemilih pekerjaan, foto tiap tahap, contoh pekerjaan, pondasi, dan ajakan.
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowIcon, CheckIcon } from './icons';
+import { Marquee } from './Marquee';
+import { PilihPekerjaan } from './PilihPekerjaan';
 import { ProductCard } from './ProductCard';
 import { SectionHeading } from './SectionHeading';
 import { WhatsAppButton } from './WhatsAppButton';
 import { categories, fotoKarya, getProduct, products } from '@/data/products';
 import { siteConfig } from '@/lib/config';
+
+const janji = [
+  'RAB tertulis sebelum pekerjaan dimulai',
+  'Laporan foto di setiap tahap',
+  'Bangun baru, renovasi, sampai interior',
+];
+
+export function TentangSection() {
+  return (
+    <section aria-labelledby="judul-tentang" className="bg-surface py-[clamp(3.5rem,8vw,7rem)]">
+      <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+        <div className="min-w-0">
+          <SectionHeading
+            id="judul-tentang"
+            title="Dari survei lahan sampai serah kunci"
+            description={`${siteConfig.name} mengerjakan rumah tinggal, tempat usaha, renovasi, dan taman. Satu tim dari gambar kerja sampai finishing.`}
+          />
+          <ul data-stagger className="mt-7 grid gap-3.5">
+            {janji.map((j) => (
+              <li key={j} className="reveal reveal-left flex gap-3 text-[1.08rem] leading-snug">
+                <CheckIcon className="mt-0.5 size-5 shrink-0 text-accent" />
+                {j}
+              </li>
+            ))}
+          </ul>
+          <div className="reveal mt-8">
+            <WhatsAppButton>Mulai konsultasi</WhatsAppButton>
+          </div>
+        </div>
+        <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-5">
+          {['tambah-lantai', 'rumah-kaca-lebar'].map((s, i) => (
+            <a
+              key={s}
+              href={`#produk-${s}`}
+              className={`reveal reveal-curtain bingkai group relative aspect-[4/5] overflow-hidden ${i ? '' : 'mt-[clamp(1.5rem,5vw,4rem)]'}`}
+            >
+              <Image
+                src={fotoKarya(s)}
+                alt={getProduct(s)!.name}
+                fill
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const Kotak = ({ className = '' }) => (
+  <span aria-hidden="true" className={`size-[0.28em] shrink-0 bg-meteran ${className}`} />
+);
+
+export function KategoriBerjalan() {
+  return (
+    <section
+      aria-labelledby="judul-kategori"
+      className="theme-dark relative isolate overflow-hidden py-[clamp(3rem,7vw,5.5rem)]"
+    >
+      <Image
+        src="/latar/pembesian-lantai.webp"
+        alt=""
+        fill
+        sizes="100vw"
+        className="-z-20 object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-[#1b1815]/85" />
+      <h2 id="judul-kategori" className="sr-only">
+        Jenis pekerjaan
+      </h2>
+      <Marquee durasi="38s">
+        {categories.map((c) => (
+          <Link
+            key={c.slug}
+            href={`/proyek/?kategori=${c.slug}`}
+            className="flex items-center gap-[0.6em] pr-[0.6em] font-serif text-[clamp(1.9rem,1rem+4.4vw,5rem)] leading-tight font-semibold whitespace-nowrap transition-colors hover:text-meteran"
+          >
+            {c.name}
+            <Kotak />
+          </Link>
+        ))}
+      </Marquee>
+      <div className="mt-4 text-foreground/65">
+        <Marquee durasi="46s" balik>
+          {['Survei lokasi', 'Gambar kerja', 'RAB tertulis', 'Laporan foto', 'Serah terima'].map(
+            (t) => (
+              <span
+                key={t}
+                className="flex items-center gap-[0.7em] pr-[0.7em] font-serif text-[clamp(1.2rem,0.8rem+2.4vw,3rem)] leading-tight whitespace-nowrap"
+              >
+                {t}
+                <Kotak className="opacity-60" />
+              </span>
+            ),
+          )}
+        </Marquee>
+      </div>
+    </section>
+  );
+}
+
+export function PilihSection() {
+  return (
+    <section
+      id="pekerjaan"
+      aria-labelledby="judul-pilih"
+      className="scroll-mt-16 py-[clamp(3.5rem,8vw,7rem)]"
+    >
+      <div className="wrap">
+        <SectionHeading
+          id="judul-pilih"
+          title="Mau mengerjakan apa?"
+          description="Pilih jenis pekerjaan, lalu klik fotonya untuk melihat contoh."
+        />
+        <div className="reveal mt-8">
+          <PilihPekerjaan />
+        </div>
+      </div>
+    </section>
+  );
+}
 
 const bukti = [
   { slug: 'pondasi-galian', judul: 'Pondasi', isi: 'Galian dan rangka besi dicek sebelum dicor.' },
@@ -16,7 +142,7 @@ const bukti = [
   },
   { slug: 'dinding-bata-ringan', judul: 'Dinding', isi: 'Blok dinding dipasang lapis demi lapis.' },
   {
-    slug: 'rumah-dua-lantai-kolam',
+    slug: 'rumah-modern-krem',
     judul: 'Siap huni',
     isi: 'Rumah selesai, halaman ikut dirapikan.',
   },
@@ -84,33 +210,15 @@ export function PilihanSection() {
             </li>
           ))}
         </ul>
-        <ul className="mt-12 grid border-t border-line sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
-          {categories.map((c) => (
-            <li key={c.slug} className="border-b border-line">
-              <Link
-                href={`/proyek/?kategori=${c.slug}`}
-                className="group flex min-h-20 items-center gap-4 py-3 max-[219px]:block"
-              >
-                <Image
-                  src={fotoKarya(products.find((p) => p.category === c.slug)!.slug, 0, true)}
-                  alt=""
-                  width={64}
-                  height={64}
-                  className="size-14 shrink-0 rounded-md object-cover"
-                />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[1.08rem] leading-snug font-semibold underline decoration-transparent underline-offset-4 transition group-hover:decoration-accent">
-                    {c.name}
-                  </span>
-                  <span className="block text-[0.95rem] leading-snug text-muted">{c.text}</span>
-                </span>
-                <span className="text-lg text-muted tabular-nums">
-                  {products.filter((p) => p.category === c.slug).length}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-10">
+          <Link
+            href="/proyek/"
+            className="inline-flex min-h-12 items-center gap-2.5 rounded-md border border-foreground/40 px-6 font-semibold transition hover:border-foreground hover:bg-foreground hover:text-background max-[259px]:px-3"
+          >
+            Lihat semua pekerjaan
+            <ArrowIcon className="size-4 shrink-0" />
+          </Link>
+        </div>
       </div>
     </section>
   );
