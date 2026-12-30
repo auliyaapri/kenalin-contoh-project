@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://porto-contoh-construction.vercel.app/sitemap.xml
+Sitemap: https://kenalin-contoh-project-construction.vercel.app/sitemap.xml
