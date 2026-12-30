@@ -11,7 +11,7 @@ import { WhatsAppIcon } from './icons';
 
 const pekerjaan = ['Bangun rumah', 'Renovasi', 'Interior', 'Gedung atau ruko', 'Taman'];
 const kolom =
-  'min-h-12 w-full min-w-0 rounded-md border border-line bg-background px-3.5 text-base outline-none placeholder:text-muted focus:border-foreground';
+  'min-h-12 w-full min-w-0 rounded-[1.25rem] border border-line bg-background px-4.5 max-[219px]:px-3 text-base outline-none placeholder:text-muted focus:border-foreground';
 const label = 'mb-1.5 block font-semibold';
 
 export function SurveyComposer() {
@@ -61,15 +61,15 @@ export function SurveyComposer() {
     f(e.target.value.replace(/[^\d.,]/g, '').slice(0, 6));
 
   return (
-    <div className="mt-9 grid gap-9 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
-      <div className="grid min-w-0 content-start gap-5">
+    <div className="mt-9 grid gap-9 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-8">
+      <div className="grid min-w-0 content-start gap-6 rounded-[clamp(1.5rem,3vw,2.5rem)] bg-surface p-[clamp(0.75rem,3vw,2.25rem)]">
         <fieldset className="min-w-0">
           <legend className={label}>Jenis pekerjaan</legend>
           <div className="flex flex-wrap gap-2">
             {pekerjaan.map((b) => (
               <label
                 key={b}
-                className="relative inline-flex min-h-11 items-center rounded-md border border-line px-3.5 leading-tight font-semibold transition hover:border-foreground/60 has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-3 has-focus-visible:outline-accent max-[219px]:px-2"
+                className="relative inline-flex min-h-11 items-center rounded-full border border-line bg-background px-4.5 leading-tight font-semibold transition hover:border-foreground/60 has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-3 has-focus-visible:outline-accent max-[219px]:px-2"
               >
                 <input
                   type="radio"
@@ -155,8 +155,8 @@ export function SurveyComposer() {
 
       <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
         <p className={label}>Pesan yang akan dikirim</p>
-        <div className="rounded-md bg-[#ece5db] p-3 text-[#1d1b18] sm:p-5">
-          <p className="ml-auto w-fit max-w-full rounded-md bg-[#d9fdd3] px-3.5 py-3 leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line shadow-sm">
+        <div className="rounded-[1.75rem] bg-[#ece5db] p-3 text-[#1d1b18] sm:p-5">
+          <p className="ml-auto w-fit max-w-full rounded-[1.25rem] rounded-br-md bg-[#d9fdd3] px-3.5 py-3 leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line shadow-sm">
             {pesan}
           </p>
         </div>
@@ -164,7 +164,7 @@ export function SurveyComposer() {
           href={buildWhatsAppLink(pesan)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 flex min-h-12 items-center justify-center gap-2.5 rounded-md bg-accent px-4 text-center font-semibold text-background transition hover:bg-accent-strong"
+          className="mt-4 flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-accent px-4 text-center font-semibold text-background transition hover:bg-accent-strong"
         >
           <WhatsAppIcon className="size-5 shrink-0" />
           Buka di WhatsApp

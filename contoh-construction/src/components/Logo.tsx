@@ -10,12 +10,20 @@ export function Logo() {
         aria-hidden="true"
       >
         <path
-          d="M3 3h30v30H22M12 33H3V3M19 3v13h14"
+          d="M22 33h4a7 7 0 0 0 7-7V10a7 7 0 0 0-7-7H10a7 7 0 0 0-7 7v16a7 7 0 0 0 7 7h2M19 3v9a4 4 0 0 0 4 4h10"
           fill="none"
           stroke="currentColor"
           strokeWidth="4"
+          strokeLinecap="round"
         />
-        <path d="M22 33a10 10 0 0 0-10-10v10" fill="none" stroke="#ff7a1f" strokeWidth="4" />
+        <path
+          d="M22 33a10 10 0 0 0-10-10v10"
+          fill="none"
+          stroke="#ff7a1f"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
       <span className="font-judul text-[clamp(0.95rem,0.7rem+1.4vw,1.4rem)] leading-[1.05] font-bold tracking-[-0.02em] max-[299px]:text-[0.85rem] max-[179px]:text-[0.62rem]">
         {siteConfig.name}

@@ -23,7 +23,7 @@ const dariHash = () =>
     ? (getProduct(location.hash.slice(AWALAN.length)) ?? null)
     : null;
 const bulat =
-  'grid size-11 max-[219px]:size-10 shrink-0 place-items-center rounded-md border border-line transition hover:border-foreground';
+  'grid size-11 max-[219px]:size-10 shrink-0 place-items-center rounded-full border border-line transition hover:border-foreground';
 
 export function ProductModal() {
   const ref = useRef<HTMLDialogElement>(null);
@@ -105,7 +105,7 @@ export function ProductModal() {
         if (e.key === 'ArrowRight') pindah(1);
         if (e.key === 'ArrowLeft') pindah(-1);
       }}
-      className="m-auto max-h-[94dvh] w-[min(96vw,66rem)] max-w-none overflow-hidden rounded-lg bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/75"
+      className="m-auto max-h-[94dvh] w-[min(96vw,66rem)] max-w-none overflow-hidden rounded-[clamp(1.25rem,3vw,2.25rem)] bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/75"
     >
       {p && ukuran && (
         <div ref={isi} className="max-h-[94dvh] overflow-y-auto overscroll-contain">
@@ -139,7 +139,7 @@ export function ProductModal() {
                 width={ukuran[0]}
                 height={ukuran[1]}
                 priority
-                className="animate-in mx-auto max-h-[72dvh] w-auto max-w-full rounded-md"
+                className="animate-in mx-auto max-h-[72dvh] w-auto max-w-full rounded-[1.5rem]"
               />
               {p.photos.length > 1 && (
                 <div className="mt-3 flex justify-center gap-2">
@@ -150,7 +150,7 @@ export function ProductModal() {
                       onClick={() => setFoto(i)}
                       aria-label={`Foto ${i + 1}`}
                       aria-pressed={i === foto}
-                      className="relative size-16 overflow-hidden rounded-md opacity-65 ring-accent transition hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-3"
+                      className="relative size-16 overflow-hidden rounded-2xl opacity-65 ring-accent transition hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-3"
                     >
                       <Image
                         src={fotoKarya(p.slug, i, true)}
@@ -186,7 +186,7 @@ export function ProductModal() {
                   href={buildWhatsAppLink(productMessage(p))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 flex-1 basis-52 items-center justify-center gap-2.5 rounded-md bg-accent px-5 max-[219px]:px-2 text-center font-semibold text-background transition hover:bg-accent-strong"
+                  className="inline-flex min-h-12 flex-1 basis-52 items-center justify-center gap-2.5 rounded-full bg-accent px-5 max-[219px]:px-2 text-center font-semibold text-background transition hover:bg-accent-strong"
                 >
                   <WhatsAppIcon className="size-5 shrink-0" />
                   Tanya biaya
@@ -196,7 +196,7 @@ export function ProductModal() {
                   type="button"
                   aria-pressed={simpan}
                   onClick={() => ubahSimpanan(p.slug)}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-md border border-line px-4 font-semibold transition hover:border-foreground aria-pressed:border-accent aria-pressed:text-accent-strong"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-4 font-semibold transition hover:border-foreground aria-pressed:border-accent aria-pressed:text-accent-strong"
                 >
                   <FontAwesomeIcon icon={faBookmark} className="size-4" />
                   {simpan ? 'Tersimpan' : 'Simpan'}
@@ -204,7 +204,7 @@ export function ProductModal() {
                 <button
                   type="button"
                   onClick={bagikan}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-md border border-line px-4 font-semibold transition hover:border-foreground"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-4 font-semibold transition hover:border-foreground"
                 >
                   <FontAwesomeIcon icon={faShareNodes} className="size-4" />
                   Bagikan

@@ -9,6 +9,7 @@ import {
   CylinderGeometry,
   DirectionalLight,
   DoubleSide,
+  ExtrudeGeometry,
   Group,
   HemisphereLight,
   IcosahedronGeometry,
@@ -21,11 +22,13 @@ import {
   Quaternion,
   RepeatWrapping,
   Scene,
+  Shape,
   Sphere,
   SRGBColorSpace,
   Vector3,
   WebGLRenderer,
 } from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 type Gambar = (x: CanvasRenderingContext2D, n: number, acak: () => number) => void;
@@ -258,6 +261,7 @@ const daftarBahan = {
   pipaCokelat: () => ({ color: '#b4693a', roughness: 0.45 }),
   oranye: () => ({ color: '#d9742b', roughness: 0.55 }),
   potong: () => ({ color: '#ff7a1f', roughness: 0.7 }),
+  bantal: () => ({ color: '#fbfaf6', roughness: 1 }),
   selimut: () => ({ color: '#2c7a58', roughness: 1 }),
   karpet: () => ({ color: '#cfd6c9', roughness: 1 }),
   surya: () => ({ color: '#1c2d44', roughness: 0.2, metalness: 0.4 }),
@@ -298,6 +302,9 @@ function uvNyata(g: BufferGeometry, tegak = false) {
   }
 }
 
+/** Bahan empuk: kotaknya diberi sudut bulat */
+const EMPUK: readonly string[] = ['kain', 'kainTua', 'selimut', 'bantal'];
+
 export type T3 = [number, number, number];
 
 /** Bentuk-bentuk dasar yang ditambahkan ke satu grup. Untuk kotak dan tabung, y adalah sisi BAWAH. */
@@ -312,10 +319,41 @@ export class Alat {
     return m;
   }
   kotak(w: number, h: number, d: number, x: number, y: number, z: number, b: Bahan) {
-    const geo = new BoxGeometry(w, h, d);
+    const geo = EMPUK.includes(b)
+      ? new RoundedBoxGeometry(w, h, d, 3, Math.min(0.09, Math.min(w, h, d) * 0.48))
+      : new BoxGeometry(w, h, d);
     geo.translate(0, h / 2, 0);
     // Serat kayu searah sisi terpanjang
     uvNyata(geo, b.startsWith('kayu') && h > w && h > d);
+    const m = this.tambah(geo, b);
+    m.position.set(x, y, z);
+    return m;
+  }
+  /** Pelat mendatar bersudut bulat, r = jari-jari sudutnya */
+  pelatBulat(
+    w: number,
+    h: number,
+    d: number,
+    r: number,
+    x: number,
+    y: number,
+    z: number,
+    b: Bahan,
+  ) {
+    const [p, q] = [w / 2, d / 2];
+    const s = new Shape();
+    s.moveTo(-p + r, -q);
+    s.lineTo(p - r, -q);
+    s.absarc(p - r, -q + r, r, -Math.PI / 2, 0, false);
+    s.lineTo(p, q - r);
+    s.absarc(p - r, q - r, r, 0, Math.PI / 2, false);
+    s.lineTo(-p + r, q);
+    s.absarc(-p + r, q - r, r, Math.PI / 2, Math.PI, false);
+    s.lineTo(-p, -q + r);
+    s.absarc(-p + r, -q + r, r, Math.PI, Math.PI * 1.5, false);
+    const geo = new ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 16 });
+    geo.rotateX(-Math.PI / 2);
+    uvNyata(geo);
     const m = this.tambah(geo, b);
     m.position.set(x, y, z);
     return m;
@@ -405,7 +443,7 @@ export class Alat {
       [-0.2, 0.58, -0.08, 0.27],
       [0.02, 0.5, -0.22, 0.24],
     ] as const)
-      this.bola(r * s, x + a * s, y + b * s, z + c * s, a > 0.1 ? 'daunMuda' : 'daun', 1);
+      this.bola(r * s, x + a * s, y + b * s, z + c * s, a > 0.1 ? 'daunMuda' : 'daun', 3);
   }
 }
 

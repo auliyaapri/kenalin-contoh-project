@@ -33,10 +33,10 @@ export function perabot(a: Alat, r: Ruang, tangga: boolean) {
       const x = -X + 1.05;
       a.kotak(2.05, 0.28, lebar + 0.08, x, 0.06, z, 'kayu');
       a.kotak(0.08, 0.95, lebar + 0.25, -X + 0.04, 0, z, 'kayuTua');
-      a.kotak(1.95, 0.2, lebar, x + 0.02, 0.32, z, 'putih');
-      a.kotak(1.3, 0.09, lebar + 0.05, x + 0.36, 0.47, z, 'selimut');
+      a.kotak(1.95, 0.22, lebar, x + 0.02, 0.31, z, 'bantal');
+      a.kotak(1.3, 0.12, lebar + 0.05, x + 0.36, 0.46, z, 'selimut');
       for (const s of lebar > 1.5 ? [-1, 1] : [0])
-        a.kotak(0.4, 0.13, 0.62, -X + 0.42, 0.52, z + s * 0.38, 'putih');
+        a.kotak(0.4, 0.15, 0.62, -X + 0.42, 0.5, z + s * 0.38, 'bantal');
       a.kotak(0.42, 0.4, 0.38, -X + 0.24, 0, Math.min(Z - 0.22, z + lebar / 2 + 0.3), 'kayu');
       if (!lemari) return;
       const p = Math.min(2.4, 2 * X - 0.1);

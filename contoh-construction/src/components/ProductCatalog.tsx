@@ -83,7 +83,7 @@ export function ProductCatalog() {
               setBatas(HALAMAN);
             }}
             placeholder="Cari: dapur, dak, pergola"
-            className="min-h-12 w-full rounded-md border border-line bg-surface pr-3 pl-11 text-base outline-none placeholder:text-muted focus:border-foreground max-[219px]:pl-3"
+            className="min-h-12 w-full rounded-full border border-line bg-surface pr-3 pl-11 text-base outline-none placeholder:text-muted focus:border-foreground max-[219px]:pl-3"
           />
         </label>
         <div role="group" aria-label="Kategori" className="flex min-w-0 flex-wrap gap-2">
@@ -93,7 +93,7 @@ export function ProductCatalog() {
               type="button"
               aria-pressed={saring === o.id}
               onClick={() => pilih(o.id)}
-              className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-md border border-line px-3.5 [overflow-wrap:anywhere] text-left leading-tight font-semibold transition hover:border-foreground aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background max-[219px]:px-2"
+              className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-line px-3.5 [overflow-wrap:anywhere] text-left leading-tight font-semibold transition hover:border-foreground aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background max-[219px]:px-2"
             >
               {o.id === 'simpan' && <FontAwesomeIcon icon={faBookmark} className="size-3.5" />}
               {o.nama}
@@ -108,7 +108,7 @@ export function ProductCatalog() {
           href={buildWhatsAppLink(listMessage(tersimpan))}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex min-h-12 items-center gap-2.5 rounded-md bg-accent px-5 font-semibold text-background hover:bg-accent-strong"
+          className="mt-5 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-accent px-5 font-semibold text-background hover:bg-accent-strong"
         >
           <WhatsAppIcon className="size-5 shrink-0" />
           Tanya biaya {tersimpan.length} pekerjaan ini
@@ -138,7 +138,7 @@ export function ProductCatalog() {
         <button
           type="button"
           onClick={() => setBatas((n) => n + HALAMAN)}
-          className="mx-auto mt-10 block min-h-12 max-w-full rounded-md border border-foreground px-7 max-[219px]:px-2 font-semibold transition hover:bg-foreground hover:text-background"
+          className="mx-auto mt-10 block min-h-12 max-w-full rounded-full border border-foreground px-7 max-[219px]:px-2 font-semibold transition hover:bg-foreground hover:text-background"
         >
           Tampilkan {Math.min(HALAMAN, hasil.length - batas)} lagi
         </button>

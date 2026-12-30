@@ -24,7 +24,7 @@ export function MobileNav() {
         aria-controls="menu-hp"
         aria-label={open ? 'Tutup menu' : 'Buka menu'}
         onClick={() => setOpen((v) => !v)}
-        className="grid size-11 place-items-center rounded-md border border-line"
+        className="grid size-11 place-items-center rounded-full border border-line"
       >
         <FontAwesomeIcon icon={open ? faXmark : faBars} className="size-5" />
       </button>
@@ -32,16 +32,16 @@ export function MobileNav() {
         id="menu-hp"
         aria-label="Menu utama"
         hidden={!open}
-        className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto bg-background sm:h-[calc(100dvh-5rem)]"
+        className="absolute inset-x-1.5 top-[calc(100%+0.5rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[1.75rem] bg-background text-foreground shadow-[0_18px_50px_rgb(4_21_14/0.35)] sm:inset-x-6"
       >
-        <ul className="wrap py-3">
+        <ul className="grid gap-1 p-2.5">
           {navLinks.map((l) => (
-            <li key={l.href} className="border-b border-line">
+            <li key={l.href}>
               <Link
                 href={l.href}
                 onClick={() => setOpen(false)}
                 aria-current={l.href === active ? 'page' : undefined}
-                className="block py-4 font-judul text-[1.5rem] leading-tight font-semibold aria-[current=page]:text-accent-strong"
+                className="block rounded-[1.25rem] px-4 py-3.5 font-judul text-[1.35rem] leading-tight font-semibold hover:bg-surface aria-[current=page]:bg-surface aria-[current=page]:text-accent-strong max-[219px]:px-2 max-[219px]:text-[1.05rem]"
               >
                 {l.label}
               </Link>

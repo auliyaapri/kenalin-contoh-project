@@ -14,7 +14,7 @@ export function WhatsAppButton({
       href={buildWhatsAppLink(message)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md bg-accent px-6 text-center font-semibold text-background transition hover:bg-accent-strong max-[259px]:px-3 ${className}`}
+      className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-accent px-6 text-center font-semibold text-background transition hover:bg-accent-strong max-[259px]:px-3 ${className}`}
     >
       <WhatsAppIcon className="size-5 shrink-0" />
       {children}

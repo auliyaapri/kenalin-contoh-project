@@ -13,17 +13,28 @@ HIJAU, PUTIH, HELM = (12, 61, 44), (238, 245, 240), (255, 122, 31)
 def tanda(d, x, y, s, warna):
     # Denah dua ruang dengan daun pintu terbuka, sama dengan src/components/Logo.tsx
     k = lambda *p: tuple(v * s + (x if i % 2 == 0 else y) for i, v in enumerate(p))
-    for kotak in ((1, 1, 35, 5), (31, 1, 35, 35), (22, 31, 35, 35), (1, 31, 12, 35), (1, 1, 5, 35), (17, 3, 21, 18), (17, 14, 35, 18)):
-        d.rectangle(k(*kotak), fill=warna)
-    d.arc(k(0, 21, 24, 45), 270, 360, fill=HELM, width=max(2, int(4 * s)))
+    t = max(2, round(4 * s))
+    bulat = lambda px, py, w: d.ellipse(k(px - 2, py - 2, px + 2, py + 2), fill=w)
+    for (a, b, c, e), mulai in (((1, 1, 19, 19), 180), ((17, 1, 35, 19), 270), ((17, 17, 35, 35), 0), ((1, 17, 19, 35), 90)):
+        d.arc(k(a, b, c, e), mulai, mulai + 90, fill=warna, width=t)
+    for r in ((10, 1, 26, 5), (31, 10, 35, 26), (1, 10, 5, 26), (22, 31, 26, 35), (10, 31, 12, 35), (17, 3, 21, 12), (23, 14, 33, 18)):
+        d.rectangle(k(*r), fill=warna)
+    d.arc(k(17, 6, 29, 18), 90, 180, fill=warna, width=t)
+    bulat(22, 33, warna)
+    bulat(12, 33, warna)
+    d.arc(k(0, 21, 24, 45), 270, 360, fill=HELM, width=t)
     d.rectangle(k(10, 23, 14, 33), fill=HELM)
+    for p in ((12, 23), (12, 33), (22, 33)):
+        bulat(*p, HELM)
 
 
 def kartu(foto, judul, sub, dst):
     im = Image.new('RGB', (1200, 630), HIJAU)
-    f = ImageOps.fit(Image.open(foto).convert('RGB'), (510, 630), Image.LANCZOS)
+    f = ImageOps.fit(Image.open(foto).convert('RGB'), (500, 590), Image.LANCZOS)
     d = ImageDraw.Draw(im)
-    im.paste(f, (690, 0))
+    topeng = Image.new('L', (1000, 1180), 0)
+    ImageDraw.Draw(topeng).rounded_rectangle((0, 0, 999, 1179), 96, fill=255)
+    im.paste(f, (680, 20), topeng.resize((500, 590), Image.LANCZOS))
     tanda(d, 60, 56, 1.9, PUTIH)
     d.text((146, 74), 'Contoh Construction', font=ImageFont.truetype(F + 'seguibl.ttf', 34), fill=PUTIH)
     ukuran = 68
@@ -45,7 +56,7 @@ def kartu(foto, judul, sub, dst):
         d.text((58, y), b, font=fn, fill=PUTIH)
         y += int(ukuran * 1.1)
     d.text((60, 506), sub, font=ImageFont.truetype(F + 'seguisb.ttf', 28), fill=(180, 205, 190))
-    d.rectangle((0, 606, 690, 630), fill=HELM)
+    d.rounded_rectangle((60, 566, 180, 578), 6, fill=HELM)
     im.save(dst, quality=84, optimize=True, progressive=True)
 
 

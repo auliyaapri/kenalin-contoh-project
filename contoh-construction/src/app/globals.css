@@ -1,21 +1,26 @@
 @import 'tailwindcss';
 
 /*
- * Palet dari lokasi proyek: hijau jaring pengaman, oranye helm, dan abu semen.
+ * Palet dari lokasi proyek: hijau jaring pengaman, oranye helm, dan putih plester.
+ * Bentuknya melengkung: tombol berbentuk pil, panel dan foto bersudut bulat.
  * Terang = bawaan, gelap = pilihan pengunjung (atribut data-theme di <html>, lihat public/theme-init.js).
  * Kelas .theme-dark memaksa palet gelap di area tertentu (panggung 3D dan teks di atas foto).
  */
 :root {
   color-scheme: light;
-  --background: #f3f6f3;
-  --surface: #e3eae4;
-  --surface-2: #cfdad1;
+  --background: #fafbf8;
+  --surface: #edf2ea;
+  --surface-2: #dbe5d9;
   --foreground: #10251c;
   --muted: #47594f;
   --accent: #0e6847;
   --accent-strong: #0a4f36;
   --sage: #0e6847;
-  --line: rgb(16 37 28 / 0.18);
+  --line: rgb(16 37 28 / 0.16);
+  --halaman: #fafbf8;
+}
+:root[data-theme='dark'] {
+  --halaman: #0c1a14;
 }
 :root[data-theme='dark'],
 .theme-dark {
@@ -59,8 +64,6 @@ html.theme-transition *::after {
   --color-helm: #ff7a1f;
   --font-sans: var(--font-body);
   --font-judul: var(--font-body);
-  --radius-md: 0.25rem;
-  --radius-lg: 0.375rem;
 }
 
 html {
@@ -230,8 +233,43 @@ body {
   padding-inline: clamp(0.75rem, 4vw, 2.5rem);
 }
 
-.font-judul {
-  font-stretch: 112%;
+/* Panel besar berjarak dari tepi layar */
+.panel {
+  margin-inline: auto;
+  width: calc(100% - clamp(0.75rem, 1.8vw, 1.75rem));
+  max-width: 120rem;
+  border-radius: clamp(1.75rem, 3vw, 3rem);
+}
+
+/* Sudut foto yang terpotong melengkung, tempat angka jumlah pekerjaan */
+.lekuk {
+  --r: 1.5rem;
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  padding: 0.5rem 1px 1px 0.5rem;
+  border-top-left-radius: 2rem;
+  background: var(--halaman);
+}
+.lekuk::before,
+.lekuk::after {
+  content: '';
+  position: absolute;
+  width: var(--r);
+  height: var(--r);
+  background: radial-gradient(
+    circle at 0 0,
+    transparent calc(var(--r) - 0.5px),
+    var(--halaman) var(--r)
+  );
+}
+.lekuk::before {
+  right: 0;
+  bottom: calc(100% - 1px);
+}
+.lekuk::after {
+  right: calc(100% - 1px);
+  bottom: 0;
 }
 
 /* Penggeser ukuran lahan */
@@ -240,37 +278,36 @@ body {
   display: block;
   width: 100%;
   height: 2.5rem;
-  background: linear-gradient(
-      90deg,
-      #ff7a1f var(--isi, 50%),
-      rgb(238 245 240 / 0.3) var(--isi, 50%)
-    )
-    center / 100% 4px no-repeat;
+  background: linear-gradient(90deg, #ff7a1f var(--isi, 50%), var(--surface-2) var(--isi, 50%))
+    center / 100% 0.5rem no-repeat;
+  border-radius: 99rem;
   cursor: pointer;
 }
 .geser::-webkit-slider-thumb {
   appearance: none;
-  width: 1.1rem;
-  height: 1.75rem;
-  border: 0;
-  border-radius: 0.2rem;
-  background: #ff7a1f;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 0.35rem solid #ff7a1f;
+  border-radius: 99rem;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(4 21 14 / 0.25);
 }
 .geser::-moz-range-thumb {
-  width: 1.1rem;
-  height: 1.75rem;
-  border: 0;
-  border-radius: 0.2rem;
-  background: #ff7a1f;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 0.35rem solid #ff7a1f;
+  border-radius: 99rem;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(4 21 14 / 0.25);
 }
 .geser:focus-visible {
   outline: none;
 }
 .geser:focus-visible::-webkit-slider-thumb {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--foreground);
   outline-offset: 2px;
 }
 .geser:focus-visible::-moz-range-thumb {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--foreground);
   outline-offset: 2px;
 }

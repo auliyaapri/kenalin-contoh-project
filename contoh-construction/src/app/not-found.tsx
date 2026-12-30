@@ -16,13 +16,13 @@ export default function NotFound() {
       <div className="mt-7 flex flex-wrap gap-3">
         <Link
           href="/"
-          className="inline-flex min-h-12 items-center rounded-md bg-accent px-6 font-semibold text-background hover:bg-accent-strong"
+          className="inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-background hover:bg-accent-strong"
         >
           Ke Beranda
         </Link>
         <Link
           href="/proyek/"
-          className="inline-flex min-h-12 items-center rounded-md border border-line px-6 font-semibold hover:border-foreground"
+          className="inline-flex min-h-12 items-center rounded-full border border-line px-6 font-semibold hover:border-foreground"
         >
           Lihat proyek
         </Link>

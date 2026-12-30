@@ -43,7 +43,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={isLight ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'}
       title={isLight ? 'Mode gelap' : 'Mode terang'}
-      className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-md border border-line transition-colors hover:border-foreground"
+      className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-line transition-colors hover:border-foreground"
     >
       {/* Matahari */}
       <svg

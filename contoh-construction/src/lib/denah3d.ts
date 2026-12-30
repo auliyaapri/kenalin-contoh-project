@@ -305,12 +305,12 @@ export class RumahDenah extends Panggung {
     const P = d + DEPAN + BELAKANG + 0.5;
     const [x, z] = [(kanan - kiri) / 2, (DEPAN - BELAKANG) / 2];
     const depan = d / 2 + DEPAN;
-    a.kotak(L, 0.5, P, x, -0.72, z, 'tanah');
-    a.kotak(L, 0.06, P, x, -0.22, z, 'rumput');
+    a.pelatBulat(L, 0.5, P, 1.3, x, -0.72, z, 'tanah');
+    a.pelatBulat(L, 0.06, P, 1.3, x, -0.22, z, 'rumput');
     // Carport di sisi ruang keluarga, pijakan batu ke pintu
     const car = Math.min(3, w * 0.45);
     const cx = w / 2 - car / 2 - 0.05;
-    a.kotak(car, 0.06, DEPAN - 0.1, cx, -0.16, d / 2 + DEPAN / 2, 'paving');
+    a.pelatBulat(car, 0.06, DEPAN - 0.1, 0.95, cx, -0.16, d / 2 + DEPAN / 2, 'paving');
     a.kotak(w * 0.98, 0.1, 1.1, 0, -0.16, d / 2 + 0.55, 'granit');
     for (const j of [1.6, 2.3, 3, 3.7])
       a.kotak(0.95, 0.05, 0.45, cx - car / 2 - 0.65, -0.16, d / 2 + j, 'beton');
@@ -326,7 +326,7 @@ export class RumahDenah extends Panggung {
     );
     // Pagar rendah, terbuka di depan carport
     this.buat(0, 1.5, 'naik', [0, -0.16, depan], (g) => {
-      const [p, r] = [-w / 2 - kiri, cx - car / 2 - 0.1];
+      const [p, r] = [-w / 2 - kiri + 1, cx - car / 2 - 0.1];
       g.kotak(r - p, 0.45, 0.14, (p + r) / 2, 0, 0, 'batuAlam');
       for (let u = p + 0.1; u < r; u += 0.16) g.kotak(0.03, 0.5, 0.03, u, 0.45, 0, 'hitam');
       g.kotak(r - p, 0.05, 0.05, (p + r) / 2, 0.95, 0, 'hitam');

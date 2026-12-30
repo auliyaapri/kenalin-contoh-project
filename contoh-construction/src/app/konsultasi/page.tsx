@@ -56,7 +56,7 @@ const tanya = [
 ];
 
 const tautan =
-  'inline-flex min-h-12 min-w-0 items-center gap-2.5 rounded-md border border-line px-5 font-semibold break-all transition hover:border-foreground max-[259px]:px-3';
+  'inline-flex min-h-12 min-w-0 items-center gap-2.5 rounded-full border border-line px-5 font-semibold break-all transition hover:border-foreground max-[259px]:px-3';
 
 export default function KonsultasiPage() {
   return (
@@ -77,15 +77,21 @@ export default function KonsultasiPage() {
 
       <section
         aria-labelledby="judul-langkah"
-        className="theme-dark bg-[#0c3d2c] py-[clamp(3.5rem,8vw,7rem)]"
+        className="panel theme-dark bg-[#0f4a35] py-[clamp(2.5rem,6vw,5.5rem)]"
       >
         <div className="wrap">
           <SectionHeading id="judul-langkah" title="Sesudah pesannya terkirim" />
-          <ol className="mt-9 grid gap-x-12 gap-y-9 md:grid-cols-3">
+          <ol className="mt-8 grid gap-3 md:grid-cols-3">
             {langkah.map((l, i) => (
-              <li key={l.judul} className="reveal min-w-0 border-t-4 border-helm pt-4">
+              <li
+                key={l.judul}
+                className="reveal min-w-0 rounded-[2rem] bg-white/8 p-[clamp(1.1rem,2.4vw,2rem)]"
+              >
                 <h3 className="font-judul text-[1.4rem] leading-snug font-bold [overflow-wrap:anywhere]">
-                  {i + 1}. {l.judul}
+                  <span className="mb-5 grid size-11 place-items-center rounded-full bg-helm text-[1.1rem] text-[#1d1206]">
+                    {i + 1}
+                  </span>
+                  {l.judul}
                 </h3>
                 <p className="mt-2 max-w-[44ch] leading-relaxed text-foreground/85">{l.isi}</p>
               </li>
@@ -99,9 +105,13 @@ export default function KonsultasiPage() {
         className="wrap grid gap-8 py-[clamp(3rem,7vw,6rem)] [overflow-wrap:anywhere] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14"
       >
         <SectionHeading id="judul-tanya" title="Yang sering ditanyakan" />
-        <div className="border-t border-line">
+        <div className="grid gap-2.5">
           {tanya.map((t, i) => (
-            <details key={t.q} open={i === 0} className="group border-b border-line">
+            <details
+              key={t.q}
+              open={i === 0}
+              className="group rounded-[1.75rem] bg-surface px-[clamp(0.9rem,2.4vw,1.75rem)]"
+            >
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[1.1rem] leading-snug font-semibold [&::-webkit-details-marker]:hidden">
                 {t.q}
                 <FontAwesomeIcon
@@ -118,7 +128,7 @@ export default function KonsultasiPage() {
       <section
         id="kontak"
         aria-labelledby="judul-kontak"
-        className="scroll-mt-20 bg-surface py-[clamp(3rem,7vw,6rem)]"
+        className="panel scroll-mt-20 bg-surface py-[clamp(2.5rem,6vw,5rem)]"
       >
         <div className="wrap grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
           <div className="min-w-0">
@@ -152,7 +162,7 @@ export default function KonsultasiPage() {
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
-              className="block h-[clamp(18rem,45vw,30rem)] w-full rounded-md border border-line bg-surface-2"
+              className="block h-[clamp(18rem,45vw,30rem)] w-full rounded-[2rem] bg-surface-2"
             />
             <a
               href={siteConfig.mapsUrl}

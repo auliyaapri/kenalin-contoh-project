@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo } from 'next/font/google';
+import { Figtree } from 'next/font/google';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
@@ -9,8 +9,8 @@ import { siteConfig } from '@/lib/config';
 import './globals.css';
 
 // Font di-host sendiri saat build (tidak memanggil Google saat runtime)
-// Tipografi: satu keluarga, Archivo. Judul memakai lebar 112% (lihat .font-judul)
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-body' });
+// Tipografi: satu keluarga, Figtree (hurufnya membulat dan mudah dibaca)
+const figtree = Figtree({ subsets: ['latin'], variable: '--font-body' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f3f6f3' },
+    { media: '(prefers-color-scheme: light)', color: '#fafbf8' },
     { media: '(prefers-color-scheme: dark)', color: '#0c1a14' },
   ],
 };
@@ -41,7 +41,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // suppressHydrationWarning: atribut data-theme dipasang theme-init.js sebelum React aktif
-    <html lang="id" className={archivo.variable} suppressHydrationWarning>
+    <html lang="id" className={figtree.variable} suppressHydrationWarning>
       <head>
         {/* Sengaja sinkron (blocking) agar tema terpasang sebelum halaman digambar; file kecil & lokal */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Link lewati navigasi untuk pengguna keyboard / pembaca layar */}
         <a
           href="#konten"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-background"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-[1.5rem] focus:bg-accent focus:px-4 focus:py-2 focus:text-background"
         >
           Lewati ke konten utama
         </a>

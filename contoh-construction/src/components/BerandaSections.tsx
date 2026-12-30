@@ -32,7 +32,7 @@ export function JenisSection() {
             <li key={slug} className={`reveal min-w-0 ${lebar}`}>
               <Link
                 href={`/proyek/?kategori=${slug}`}
-                className="theme-dark group relative flex h-[clamp(11rem,30vw,27rem)] items-end overflow-hidden rounded-md"
+                className="theme-dark group relative flex h-[clamp(11rem,30vw,27rem)] items-end overflow-hidden rounded-[clamp(1.5rem,2.6vw,2.5rem)]"
               >
                 <Image
                   src={fotoKarya(foto)}
@@ -42,11 +42,13 @@ export function JenisSection() {
                   className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-[#04150e]/85 via-[#04150e]/15 to-transparent" />
-                <span className="relative flex w-full items-end justify-between gap-3 p-3 sm:p-5">
-                  <span className="min-w-0 font-judul text-[clamp(1.05rem,0.8rem+1.4vw,2.1rem)] leading-tight font-bold [overflow-wrap:anywhere]">
+                <span className="relative w-full p-4 pr-18 sm:p-6 sm:pr-20">
+                  <span className="block font-judul text-[clamp(1.05rem,0.8rem+1.4vw,2.1rem)] leading-tight font-bold [overflow-wrap:anywhere]">
                     {getCategory(slug).name}
                   </span>
-                  <span className="font-semibold tabular-nums">
+                </span>
+                <span className="lekuk">
+                  <span className="grid size-12 place-items-center rounded-full bg-helm text-[1.05rem] font-bold text-[#1d1206] tabular-nums transition-transform duration-500 group-hover:scale-110">
                     {products.filter((p) => p.category === slug).length}
                     <span className="sr-only"> contoh</span>
                   </span>
@@ -64,7 +66,7 @@ export function LapanganSection() {
   return (
     <section
       aria-labelledby="judul-lapangan"
-      className="theme-dark bg-[#0c3d2c] py-[clamp(3.5rem,8vw,7.5rem)]"
+      className="panel theme-dark bg-[#0f4a35] py-[clamp(2.5rem,6vw,6rem)]"
     >
       <div className="wrap">
         <SectionHeading
@@ -119,7 +121,7 @@ export function AjakanSection() {
   return (
     <section
       aria-labelledby="judul-ajakan"
-      className="theme-dark relative isolate flex min-h-[clamp(24rem,62vw,44rem)] items-end overflow-hidden"
+      className="panel theme-dark relative isolate flex min-h-[clamp(24rem,52vw,40rem)] items-end overflow-hidden"
     >
       <Image
         src={fotoKarya('perancah-pipa')}
@@ -128,7 +130,7 @@ export function AjakanSection() {
         sizes="100vw"
         className="-z-20 object-cover object-[60%_40%]"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#04150e]/90 via-[#04150e]/70 to-[#04150e]/15" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#04150e]/95 via-[#04150e]/80 to-[#04150e]/20" />
       <div className="wrap py-[clamp(2.5rem,6vw,5rem)]">
         <SectionHeading
           id="judul-ajakan"
@@ -139,7 +141,7 @@ export function AjakanSection() {
           <WhatsAppButton>Tanya lewat WhatsApp</WhatsAppButton>
           <Link
             href="/konsultasi/"
-            className="inline-flex min-h-12 items-center rounded-md border border-foreground/60 px-6 font-semibold transition-colors hover:bg-foreground hover:text-background max-[259px]:px-3"
+            className="inline-flex min-h-12 items-center rounded-full border border-foreground/60 px-6 font-semibold transition-colors hover:bg-foreground hover:text-background max-[259px]:px-3"
           >
             Isi data survei
           </Link>

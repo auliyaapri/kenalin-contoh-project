@@ -26,7 +26,7 @@ const tautan =
 
 export function Footer() {
   return (
-    <footer className="border-t border-line">
+    <footer className="panel my-[clamp(0.4rem,0.9vw,0.9rem)] bg-surface">
       <div className="wrap grid gap-9 py-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,5fr)_repeat(3,minmax(0,3fr))]">
         <div className="min-w-0">
           <Logo />

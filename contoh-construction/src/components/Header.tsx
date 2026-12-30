@@ -11,7 +11,11 @@ import { ThemeToggle } from './ThemeToggle';
 export function Header() {
   return (
     <HeaderShell>
-      <div className="wrap relative flex h-16 items-center justify-between gap-3 sm:h-20">
+      <div className="wrap relative flex h-14 items-center justify-between gap-3 sm:h-16">
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-0 inset-x-1.5 -z-10 rounded-full bg-background opacity-0 shadow-[0_8px_30px_rgb(4_21_14/0.16)] transition-opacity duration-300 group-data-[gulir=true]/kepala:opacity-100 sm:inset-x-[clamp(0.25rem,2vw,1.25rem)]"
+        />
         <Link
           href="/"
           aria-label={`${siteConfig.name}, ke beranda`}
@@ -25,7 +29,7 @@ export function Header() {
             href={buildWhatsAppLink(generalMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-11 items-center gap-2 rounded-md bg-accent px-4 font-semibold text-background transition hover:bg-accent-strong sm:inline-flex"
+            className="hidden min-h-11 items-center gap-2 rounded-full bg-accent px-4 font-semibold text-background transition hover:bg-accent-strong sm:inline-flex"
           >
             <WhatsAppIcon className="size-4.5" />
             WhatsApp
