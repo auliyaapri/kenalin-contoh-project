@@ -1,6 +1,6 @@
 'use client';
 
-// Tombol WA mengambang. Di Beranda baru muncul setelah pembuka dan rumah 3D lewat, karena di sana sudah ada tombolnya.
+// Tombol WA mengambang. Di Beranda baru muncul setelah penyusun denah lewat, karena di sana sudah ada tombolnya.
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
@@ -15,7 +15,7 @@ export function FloatingWhatsApp() {
       for (const e of es) tampak[e.isIntersecting ? 'add' : 'delete'](e.target);
       setDiPanggung(tampak.size > 0);
     });
-    document.querySelectorAll('#beranda, #rancang').forEach((el) => io.observe(el));
+    document.querySelectorAll('#beranda').forEach((el) => io.observe(el));
     return () => {
       io.disconnect();
       setDiPanggung(false);

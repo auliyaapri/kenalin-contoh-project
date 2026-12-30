@@ -15,8 +15,8 @@ export const metadata = metaHalaman(
 
 const langkah = [
   {
-    judul: 'Ceritakan kebutuhan',
-    isi: 'Lokasi, ukuran lahan, jumlah lantai, dan foto contoh kalau ada. Rancangan dari halaman Beranda juga boleh.',
+    judul: 'Bahas kebutuhan',
+    isi: 'Ukuran lahan, kebutuhan ruang, dan foto contoh dibahas dulu lewat chat. Denah dari Beranda juga boleh dikirim.',
   },
   {
     judul: 'Survei dan RAB',
@@ -62,42 +62,35 @@ export default function KonsultasiPage() {
   return (
     <>
       <section
+        id="susun"
         aria-labelledby="judul-konsultasi"
-        className="wrap pt-[clamp(2rem,5vw,4rem)] pb-[clamp(3rem,7vw,6rem)]"
+        className="wrap scroll-mt-20 pt-[clamp(2rem,5vw,4rem)] pb-[clamp(3.5rem,8vw,7rem)]"
       >
         <SectionHeading
           as="h1"
           id="judul-konsultasi"
-          title="Mulai dari cerita Anda"
-          description="Konsultasi lewat WhatsApp, langsung dengan tim lapangan."
+          title="Ceritakan lahan dan rencananya"
+          description="Isi yang Anda tahu saja. Pesannya tersusun otomatis dan baru terkirim setelah Anda menekan kirim di WhatsApp."
         />
-        <ol className="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-3 lg:gap-12">
-          {langkah.map((l, i) => (
-            <li key={l.judul} className="reveal">
-              <span className="grid size-11 place-items-center rounded-[3px] bg-meteran font-serif text-xl font-bold text-[#211c17]">
-                {i + 1}
-              </span>
-              <h2 className="mt-4 font-serif text-[1.35rem] leading-snug font-semibold [overflow-wrap:anywhere]">
-                {l.judul}
-              </h2>
-              <p className="mt-2 max-w-[44ch] leading-relaxed text-muted">{l.isi}</p>
-            </li>
-          ))}
-        </ol>
+        <SurveyComposer />
       </section>
 
       <section
-        id="susun"
-        aria-labelledby="judul-susun"
-        className="scroll-mt-20 bg-surface py-[clamp(3rem,7vw,6rem)]"
+        aria-labelledby="judul-langkah"
+        className="theme-dark bg-[#0c3d2c] py-[clamp(3.5rem,8vw,7rem)]"
       >
         <div className="wrap">
-          <SectionHeading
-            id="judul-susun"
-            title="Susun pesan Anda"
-            description="Isi yang Anda tahu saja. Pesannya tersusun otomatis dan baru terkirim setelah Anda menekan kirim di WhatsApp."
-          />
-          <SurveyComposer />
+          <SectionHeading id="judul-langkah" title="Sesudah pesannya terkirim" />
+          <ol className="mt-9 grid gap-x-12 gap-y-9 md:grid-cols-3">
+            {langkah.map((l, i) => (
+              <li key={l.judul} className="reveal min-w-0 border-t-4 border-helm pt-4">
+                <h3 className="font-judul text-[1.4rem] leading-snug font-bold [overflow-wrap:anywhere]">
+                  {i + 1}. {l.judul}
+                </h3>
+                <p className="mt-2 max-w-[44ch] leading-relaxed text-foreground/85">{l.isi}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

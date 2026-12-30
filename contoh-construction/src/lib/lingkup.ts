@@ -1,6 +1,6 @@
 import type { CategorySlug } from '@/data/products';
 
-/** Lingkup kerja per kategori, dipakai di pop-up detail dan pemilih pekerjaan di Beranda */
+/** Lingkup kerja per kategori, dipakai di pop-up detail */
 export const lingkup: Record<CategorySlug, string> = {
   rumah: 'Gambar kerja, struktur, atap, sampai finishing',
   gedung: 'Struktur, fasad, dan instalasi',

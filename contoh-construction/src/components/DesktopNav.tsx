@@ -14,7 +14,7 @@ export function DesktopNav() {
             <Link
               href={l.href}
               aria-current={l.href === active ? 'page' : undefined}
-              className="inline-flex min-h-11 items-center border-b-3 border-transparent pt-[3px] font-semibold text-foreground/75 transition hover:text-foreground aria-[current=page]:border-meteran aria-[current=page]:text-foreground"
+              className="inline-flex min-h-11 items-center border-b-3 border-transparent pt-[3px] font-semibold text-foreground/75 transition hover:text-foreground aria-[current=page]:border-helm aria-[current=page]:text-foreground"
             >
               {l.label}
             </Link>

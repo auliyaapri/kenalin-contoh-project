@@ -11,7 +11,7 @@ export function ProductCard({ product: p }: { product: Product }) {
   const simpan = useSimpanan().includes(p.slug);
   return (
     <article className="group relative">
-      <div className="bingkai relative aspect-[4/3] overflow-hidden">
+      <div className="rounded-md relative aspect-[4/3] overflow-hidden">
         <Image
           src={fotoKarya(p.slug, 0, true)}
           alt={p.name}

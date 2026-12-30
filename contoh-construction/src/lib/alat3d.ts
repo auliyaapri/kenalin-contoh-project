@@ -1,5 +1,5 @@
 // Alat dasar 3D: bahan bangunan (tekstur digambar di kanvas), bentuk sederhana, dan panggung yang bisa diputar.
-// Dipakai oleh rumah di Beranda (rumah3d.ts). Satuan meter.
+// Dipakai oleh rumah di Beranda (denah3d.ts). Satuan meter.
 import {
   Box3,
   BoxGeometry,
@@ -255,6 +255,10 @@ const daftarBahan = {
   pipaBiru: () => ({ color: '#4f86b8', roughness: 0.4 }),
   pipaCokelat: () => ({ color: '#b4693a', roughness: 0.45 }),
   oranye: () => ({ color: '#d9742b', roughness: 0.55 }),
+  potong: () => ({ color: '#ff7a1f', roughness: 0.7 }),
+  selimut: () => ({ color: '#2c7a58', roughness: 1 }),
+  karpet: () => ({ color: '#cfd6c9', roughness: 1 }),
+  surya: () => ({ color: '#1c2d44', roughness: 0.2, metalness: 0.4 }),
   kuning: () => ({ color: '#ffd873', roughness: 0.6 }),
   biru: () => ({ color: '#3f6f98', roughness: 0.6 }),
   air: () => ({ color: '#6fa9b8', roughness: 0.08, transparent: true, opacity: 0.75 }),
@@ -415,13 +419,14 @@ export type Tepi = { atas: number; kanan: number; bawah: number; kiri: number };
 export class Panggung {
   protected r: WebGLRenderer;
   protected scene = new Scene();
-  protected cam = new PerspectiveCamera(28, 1, 0.1, 400);
+  protected cam = new PerspectiveCamera(28, 1, 0.5, 900);
   readonly isi = new Group();
   protected w = 1;
   protected h = 1;
   protected tepi: Tepi = { atas: 0, kanan: 0, bawah: 0, kiri: 0 };
   protected bola = new Sphere(new Vector3(), 3);
-  protected kini = { az: 0, el: 0.4, jauh: 0, y: 0 };
+  private sudut: Vector3[] = [];
+  protected kini = { az: 0, el: 0.4, jauh: 0, x: 0, y: 0, z: 0 };
   protected tuju = { az: 0.62, el: 0.42 };
   protected matahari = new DirectionalLight('#fff3df', 2.7);
   protected langit = new HemisphereLight('#ffffff', '#b9a68d', 1.9);
@@ -456,8 +461,15 @@ export class Panggung {
     if (this.diam) Object.assign(this.kini, this.tuju);
   }
 
-  /** Hitung ulang jarak kamera dan bayangan dari ukuran isinya */
-  pas(kotak = new Box3().setFromObject(this.isi)) {
+  /** Hitung ulang jarak kamera dan bayangan; `bagian` = kotak-kotak yang harus terlihat utuh */
+  pas(...bagian: Box3[]) {
+    if (!bagian.length) bagian = [new Box3().setFromObject(this.isi)];
+    const kotak = bagian.reduce((a, b) => a.union(b), new Box3());
+    this.sudut = bagian.flatMap(({ min, max }) =>
+      [min.x, max.x].flatMap((x) =>
+        [min.y, max.y].flatMap((y) => [min.z, max.z].map((z) => new Vector3(x, y, z))),
+      ),
+    );
     kotak.getBoundingSphere(this.bola);
     const R = this.bola.radius;
     const c = this.bola.center;
@@ -479,7 +491,6 @@ export class Panggung {
     if (w !== this.w || h !== this.h) this.r.setSize(w, h, false);
     [this.w, this.h] = [w, h];
     this.tepi = { atas: 0, kanan: 0, bawah: 0, kiri: 0, ...tepi };
-    this.kini.jauh = 0;
     this.gambar();
     this.jalan();
   }
@@ -516,43 +527,66 @@ export class Panggung {
       const lanjut = this.langkah(dt);
       const d = this.diam ? 1 : 1 - Math.exp(-dt / 190);
       const k = this.kini;
-      const j = this.jauhTuju();
-      if (!k.jauh) [k.jauh, k.y] = [j, this.bola.center.y];
+      const c = this.bidik();
+      if (!k.jauh) Object.assign(k, c);
       k.az += (this.tuju.az - k.az) * d;
       k.el += (this.tuju.el - k.el) * d;
-      k.jauh += (j - k.jauh) * d;
-      k.y += (this.bola.center.y - k.y) * d;
+      k.jauh += (c.jauh - k.jauh) * d;
+      k.x += (c.x - k.x) * d;
+      k.y += (c.y - k.y) * d;
+      k.z += (c.z - k.z) * d;
       this.gambar();
       if (
         lanjut ||
         Math.abs(this.tuju.az - k.az) + Math.abs(this.tuju.el - k.el) > 0.002 ||
-        Math.abs(j - k.jauh) > 0.01
+        Math.abs(c.jauh - k.jauh) +
+          Math.abs(c.x - k.x) +
+          Math.abs(c.y - k.y) +
+          Math.abs(c.z - k.z) >
+          0.02
       )
         this.raf = requestAnimationFrame(f);
     };
     this.raf = requestAnimationFrame(f);
   }
-  protected rapat = 0.95;
-  private jauhTuju() {
+  /** Titik bidik dan jarak kamera supaya semua sudut kotak pas di ruang yang kosong */
+  private bidik() {
     const { atas, kanan, bawah, kiri } = this.tepi;
+    const { az, el } = this.tuju;
     const t = Math.tan((this.cam.fov * Math.PI) / 360);
-    const layar = Math.min(this.h - atas - bawah, (this.w - kanan - kiri) * 1.06);
-    return (this.bola.radius * this.rapat * this.h) / (Math.max(60, layar) * t);
+    const x = new Vector3(Math.cos(az), 0, -Math.sin(az));
+    const z = new Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
+    const y = z.clone().cross(x);
+    const u = (Math.max(60, this.w - kanan - kiri) / this.h) * t;
+    const v = (Math.max(60, this.h - atas - bawah) / this.h) * t;
+    const c = this.bola.center.clone();
+    let jauh = this.bola.radius * 4;
+    for (let i = 0; i < 6; i++) {
+      let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
+      for (const s of this.sudut) {
+        const p = s.clone().sub(c);
+        const j = Math.max(1, jauh - p.dot(z));
+        const [px, py] = [p.dot(x) / j, p.dot(y) / j];
+        [x0, x1] = [Math.min(x0, px), Math.max(x1, px)];
+        [y0, y1] = [Math.min(y0, py), Math.max(y1, py)];
+      }
+      c.addScaledVector(x, ((x0 + x1) / 2) * jauh).addScaledVector(y, ((y0 + y1) / 2) * jauh);
+      jauh *= Math.max((x1 - x0) / 2 / u, (y1 - y0) / 2 / v);
+    }
+    return { x: c.x, y: c.y, z: c.z, jauh };
   }
   protected gambar() {
     const { w, h, cam: c, kini: k } = this;
     if (w < 2 || h < 2) return;
     const { atas, kanan, bawah, kiri } = this.tepi;
-    const j = k.jauh || this.jauhTuju();
-    const o = this.bola.center;
-    const y = k.jauh ? k.y : o.y;
+    const { x, y, z, jauh: j } = k.jauh ? k : this.bidik();
     c.aspect = w / h;
     c.position.set(
-      o.x + Math.sin(k.az) * Math.cos(k.el) * j,
+      x + Math.sin(k.az) * Math.cos(k.el) * j,
       y + Math.sin(k.el) * j,
-      o.z + Math.cos(k.az) * Math.cos(k.el) * j,
+      z + Math.cos(k.az) * Math.cos(k.el) * j,
     );
-    c.lookAt(o.x, y, o.z);
+    c.lookAt(x, y, z);
     c.setViewOffset(w, h, (kanan - kiri) / 2, h / 2 - (atas + (h - atas - bawah) / 2), w, h);
     c.updateMatrixWorld();
     this.r.render(this.scene, c);
@@ -570,7 +604,7 @@ export class Panggung {
   /** Gambar satu kali lalu ambil hasilnya (dipakai skrip pembuat gambar kecil) */
   potret(az: number, el: number) {
     this.arah(az, el);
-    this.kini = { az, el, jauh: 0, y: 0 };
+    this.kini = { az, el, jauh: 0, x: 0, y: 0, z: 0 };
     this.gambar();
     return this.r.domElement.toDataURL('image/png');
   }

@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 
 export function HeaderShell({ children }: { children: React.ReactNode }) {
   const [gulir, setGulir] = useState(false);
-  // Di Beranda header menumpang di atas foto gelap: teksnya dipaksa terang sampai halaman digulir
+  // Di Beranda header menumpang di atas panggung 3D yang gelap: teksnya dipaksa terang sampai halaman digulir
   const diFoto = usePathname() === '/' && !gulir;
   useEffect(() => {
     const f = () => setGulir(window.scrollY > 24);

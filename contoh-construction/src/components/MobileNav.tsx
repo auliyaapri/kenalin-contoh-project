@@ -41,7 +41,7 @@ export function MobileNav() {
                 href={l.href}
                 onClick={() => setOpen(false)}
                 aria-current={l.href === active ? 'page' : undefined}
-                className="block py-4 font-serif text-[1.5rem] leading-tight font-semibold aria-[current=page]:text-accent-strong"
+                className="block py-4 font-judul text-[1.5rem] leading-tight font-semibold aria-[current=page]:text-accent-strong"
               >
                 {l.label}
               </Link>

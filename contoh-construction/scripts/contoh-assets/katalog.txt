@@ -77,3 +77,25 @@ struktur | pasang-rangka-atap | Pasang Rangka Atap Baja | 1662120399978-738d233e
 struktur | kuda-kuda-baja | Kuda-kuda Baja | 1651150538399-3bd977cb30c0 | Rangka atap baja dengan cat dasar merah.
 struktur | struktur-bertingkat | Struktur Bertingkat | 1720278516199-55256b5040ef | Bekisting dan perancah di gedung yang sedang naik lantai.
 struktur | gedung-tower-crane | Gedung dengan Tower Crane | 1644221150167-fb4fafa7f411 | Struktur gedung tinggi yang masih dalam pengerjaan.
+rumah | rumah-sayap-panjang | Rumah Sayap Panjang | 1766603636700-e9d80473f40f | Dua sayap bangunan mengapit halaman rumput, dengan pintu kaca di sepanjang lantai bawah.
+rumah | rumah-panel-merah-batu | Rumah Panel Kayu & Batu | 1760067537086-0f0928fa7862 1760067537275-29871b27a653 | Fasad panel kayu merah bertemu dinding batu alam, carport menyatu di samping.
+rumah | rumah-kerawang-kayu | Rumah Kerawang Kayu | 1766603636483-84b2a2b8ee89 | Lantai atas tertutup kerawang kayu supaya teduh, bagian bawah dinding putih.
+gedung | kantor-lima-lantai | Kantor Lima Lantai | 1659384897789-392e674bde56 | Bingkai jendela gelap yang seragam di semua sisi bangunan.
+gedung | gedung-teras-kayu | Gedung Teras Bertingkat | 1764685347328-053230ef90c3 | Balkon bertingkat berlapis kayu dengan tanaman di setiap lantai.
+gedung | gedung-dinding-roster | Gedung Dinding Roster | 1780540640580-40bffd6a01da | Dinding roster di lantai atas untuk aliran udara dan cahaya.
+renovasi | perapian-ruang-kosong | Perapian Ruang Kosong | 1624574470112-46944be68409 | Dinding dan lantai kamar lama dirapikan sebelum diisi lagi.
+renovasi | lantai-gudang | Lantai Gudang Dilapis Ulang | 1772209415876-76ea6cbc2f0c | Lantai beton gudang dibersihkan lalu dilapisi ulang.
+interior | kamar-lemari-kaca | Kamar dengan Lemari Kaca | 1631889993877-71e193bf79b8 | Lemari pintu kaca setinggi plafon di samping tempat tidur.
+interior | kamar-panel-gelap | Kamar Panel Gelap | 1757344454333-cc666252e596 | Panel dinding, rak, dan meja rias dalam satu rangkaian.
+interior | kamar-kayu-merah | Kamar Kayu & Putih | 1779277301060-ca36c5afead5 | Tempat tidur, lemari, dan meja rias kayu dengan dinding putih.
+interior | lemari-satu-dinding | Lemari Satu Dinding | 1760072513393-b9d81f65dd7e | Lemari polos memenuhi satu dinding, tanpa pegangan yang menonjol.
+interior | tangga-kayu-baja | Tangga Kayu & Baja | 1580911498851-4999ad5327b6 | Anak tangga kayu di atas pelat baja yang dilipat.
+interior | ruang-kerja-hijau | Ruang Kerja Hijau | 1600494603989-9650cf6ddd3d | Dinding hijau tua, lantai kayu, dan meja di dekat jendela.
+taman | pagar-pelat-lubang | Pagar Pelat Berlubang | 1602794071963-1c4e57a4a4ee | Pintu pagar pelat logam dengan pola lubang bulat.
+taman | jalur-taman-tropis | Jalur Taman Tropis | 1599685315640-9ceab2f58148 | Jalan setapak berkerikil di antara tanaman daun lebar.
+taman | tangga-taman | Tangga Taman | 1797396755047-68f57e6f416c | Undakan batu menuju rumah, diapit palem dan pagar tanaman.
+struktur | pembesian-dua-lapis | Pembesian Dua Lapis | 1582540730843-f4418d96ccbe | Tulangan pelat diikat satu per satu sebelum dicor.
+struktur | perancah-pipa | Perancah Pipa | 1713593930871-e21d7f9ef4a1 | Perancah dipasang bertahap mengikuti tinggi bangunan.
+struktur | besi-kolom-utama | Besi Kolom Utama | 1636790920612-ed453c635e6c | Tulangan kolom ditegakkan sebelum bekisting dipasang.
+struktur | pasang-genteng | Pasang Genteng | 1726589004565-bedfba94d3a2 | Genteng dipotong dan disusun di atas reng.
+struktur | galian-alat-berat | Galian Alat Berat | 1664312616511-81fe2e745cb3 | Tanah dan batu dipindahkan supaya lahan siap dipondasi.

@@ -5,7 +5,7 @@ export function SectionHeading({ title, description, as: Tag = 'h2', id }: Props
     <div className="max-w-3xl">
       <Tag
         id={id}
-        className={`reveal font-serif leading-[1.08] font-semibold tracking-[-0.015em] text-balance [overflow-wrap:anywhere] ${
+        className={`reveal font-judul leading-[1.08] font-bold tracking-[-0.02em] text-balance [overflow-wrap:anywhere] ${
           Tag === 'h1'
             ? 'text-[clamp(1.7rem,1rem+4.4vw,4rem)]'
             : 'text-[clamp(1.45rem,1.05rem+2.2vw,2.75rem)]'

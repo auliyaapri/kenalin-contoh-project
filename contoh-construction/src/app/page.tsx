@@ -1,15 +1,11 @@
 import {
   AjakanSection,
-  BuktiSection,
-  KategoriBerjalan,
-  PilihSection,
-  PilihanSection,
-  PondasiSection,
-  TentangSection,
+  ContohSection,
+  JenisSection,
+  LapanganSection,
 } from '@/components/BerandaSections';
-import { HeroFoto } from '@/components/HeroFoto';
 import { JsonLd } from '@/components/JsonLd';
-import { RumahTigaD } from '@/components/RumahTigaD';
+import { StudioDenah } from '@/components/StudioDenah';
 import { siteConfig } from '@/lib/config';
 
 export default function BerandaPage() {
@@ -33,14 +29,10 @@ export default function BerandaPage() {
           },
         }}
       />
-      <HeroFoto />
-      <RumahTigaD />
-      <TentangSection />
-      <KategoriBerjalan />
-      <PilihSection />
-      <BuktiSection />
-      <PilihanSection />
-      <PondasiSection />
+      <StudioDenah />
+      <JenisSection />
+      <LapanganSection />
+      <ContohSection />
       <AjakanSection />
     </>
   );

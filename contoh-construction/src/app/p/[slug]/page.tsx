@@ -43,7 +43,7 @@ export default async function PekerjaanShare(props: Props) {
   return (
     <div className="wrap grid flex-1 place-content-center py-24 text-center">
       <meta httpEquiv="refresh" content={`0;url=${tujuan}`} />
-      <h1 className="font-serif text-3xl font-semibold">{p.name}</h1>
+      <h1 className="font-judul text-3xl font-semibold">{p.name}</h1>
       <a
         href={tujuan}
         className="mt-4 inline-flex min-h-11 items-center justify-center font-semibold text-accent-strong underline"

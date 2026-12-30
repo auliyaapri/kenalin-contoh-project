@@ -168,7 +168,7 @@ export function ProductModal() {
               <p className="text-[0.95rem] text-muted">{getCategory(p.category).name}</p>
               <h2
                 id="judul-pekerjaan"
-                className="mt-1 font-serif text-[clamp(1.4rem,1.1rem+1.6vw,2.3rem)] leading-tight font-semibold text-balance [overflow-wrap:anywhere]"
+                className="mt-1 font-judul text-[clamp(1.4rem,1.1rem+1.6vw,2.3rem)] leading-tight font-semibold text-balance [overflow-wrap:anywhere]"
               >
                 {p.name}
               </h2>

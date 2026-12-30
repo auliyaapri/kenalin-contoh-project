@@ -1,36 +1,34 @@
 @import 'tailwindcss';
 
 /*
- * Palet dari lokasi proyek: beton, bata merah, dan meteran kuning.
+ * Palet dari lokasi proyek: hijau jaring pengaman, oranye helm, dan abu semen.
  * Terang = bawaan, gelap = pilihan pengunjung (atribut data-theme di <html>, lihat public/theme-init.js).
- * Kelas .theme-dark memaksa palet gelap di area tertentu (teks di atas foto/video).
+ * Kelas .theme-dark memaksa palet gelap di area tertentu (panggung 3D dan teks di atas foto).
  */
 :root {
   color-scheme: light;
-  --background: #e6e4de;
-  --surface: #dad7cf;
-  --surface-2: #cbc7bd;
-  --foreground: #211c17;
-  --muted: #574f46;
-  --accent: #97371a;
-  --accent-strong: #762811;
-  --sage: #0c5f49;
-  --tanah: #b5a48c;
-  --line: rgb(33 28 23 / 0.17);
+  --background: #f3f6f3;
+  --surface: #e3eae4;
+  --surface-2: #cfdad1;
+  --foreground: #10251c;
+  --muted: #47594f;
+  --accent: #0e6847;
+  --accent-strong: #0a4f36;
+  --sage: #0e6847;
+  --line: rgb(16 37 28 / 0.18);
 }
 :root[data-theme='dark'],
 .theme-dark {
   color-scheme: dark;
-  --background: #1b1815;
-  --surface: #25211d;
-  --surface-2: #322d28;
-  --foreground: #f1ece4;
-  --muted: #b9afa3;
-  --accent: #ec9270;
-  --accent-strong: #f7b197;
-  --sage: #6fcdaa;
-  --tanah: #54463a;
-  --line: rgb(241 236 228 / 0.16);
+  --background: #0c1a14;
+  --surface: #14271e;
+  --surface-2: #1e372b;
+  --foreground: #eef5f0;
+  --muted: #a6b9ad;
+  --accent: #74d6a5;
+  --accent-strong: #9be8c1;
+  --sage: #9be8c1;
+  --line: rgb(238 245 240 / 0.2);
 }
 
 .theme-dark {
@@ -58,9 +56,11 @@ html.theme-transition *::after {
   --color-accent-strong: var(--accent-strong);
   --color-sage: var(--sage);
   --color-line: var(--line);
-  --color-meteran: #f3c22b;
+  --color-helm: #ff7a1f;
   --font-sans: var(--font-body);
-  --font-serif: var(--font-heading);
+  --font-judul: var(--font-body);
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
 }
 
 html {
@@ -93,43 +93,6 @@ body {
     opacity: 1;
     transform: none;
   }
-}
-
-/* Teks berjalan */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee var(--duration, 40s) linear infinite;
-}
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-/* Pemilih pekerjaan: foto dan teks saat pilihan berganti */
-@keyframes panggung {
-  from {
-    opacity: 0;
-    transform: scale(1.1);
-  }
-}
-@keyframes naik {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-}
-.animate-panggung {
-  animation: panggung 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.animate-naik {
-  animation: naik 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: var(--delay, 0ms);
 }
 
 @keyframes wa-pulse {
@@ -267,64 +230,47 @@ body {
   padding-inline: clamp(0.75rem, 4vw, 2.5rem);
 }
 
-/* Meteran: penggeser tahap di Beranda */
-.meteran {
-  background:
-    repeating-linear-gradient(90deg, #211c17 0 1.5px, transparent 1.5px 10%) 0 0 / 100% 46%
-      no-repeat,
-    repeating-linear-gradient(90deg, rgb(33 28 23 / 0.75) 0 1px, transparent 1px 2%) 0 0 / 100% 26%
-      no-repeat,
-    #f3c22b;
+.font-judul {
+  font-stretch: 112%;
 }
-.geser-meteran {
+
+/* Penggeser ukuran lahan */
+.geser {
   appearance: none;
-  background: transparent;
-  cursor: ew-resize;
-}
-.geser-meteran:focus-visible {
-  outline: none;
-}
-.geser-meteran::-webkit-slider-thumb {
-  appearance: none;
-  width: 1.9rem;
-  height: 3rem;
-  border: 0;
-  border-radius: 0.3rem;
-  background: linear-gradient(90deg, transparent 47%, #f3c22b 47% 53%, transparent 53%), #211c17;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
-}
-.geser-meteran::-moz-range-thumb {
-  width: 1.9rem;
-  height: 3rem;
-  border: 0;
-  border-radius: 0.3rem;
-  background: linear-gradient(90deg, transparent 47%, #f3c22b 47% 53%, transparent 53%), #211c17;
-}
-.geser-meteran:focus-visible::-webkit-slider-thumb {
-  outline: 3px solid var(--foreground);
-  outline-offset: 2px;
-}
-.geser-meteran:focus-visible::-moz-range-thumb {
-  outline: 3px solid var(--foreground);
-  outline-offset: 2px;
-}
-input[type='range'].ukuran {
-  accent-color: var(--accent);
-  height: 2.75rem;
+  display: block;
   width: 100%;
+  height: 2.5rem;
+  background: linear-gradient(
+      90deg,
+      #ff7a1f var(--isi, 50%),
+      rgb(238 245 240 / 0.3) var(--isi, 50%)
+    )
+    center / 100% 4px no-repeat;
   cursor: pointer;
 }
-
-/* Bingkai baja tipis di foto, dengan garis kuning meteran di bawahnya */
-.bingkai {
-  border: 1px solid var(--line);
-  border-bottom: 5px solid #f3c22b;
+.geser::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.1rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 0.2rem;
+  background: #ff7a1f;
 }
-
-/* Mode gelap: garis tepi terang supaya kenop meteran tetap terlihat */
-:root[data-theme='dark'] .geser-meteran::-webkit-slider-thumb {
-  border: 2px solid #f1ece4;
+.geser::-moz-range-thumb {
+  width: 1.1rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 0.2rem;
+  background: #ff7a1f;
 }
-:root[data-theme='dark'] .geser-meteran::-moz-range-thumb {
-  border: 2px solid #f1ece4;
+.geser:focus-visible {
+  outline: none;
+}
+.geser:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.geser:focus-visible::-moz-range-thumb {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
 }

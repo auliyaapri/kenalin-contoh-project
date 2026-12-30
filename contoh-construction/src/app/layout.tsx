@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Bitter, Manrope } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
@@ -9,13 +9,8 @@ import { siteConfig } from '@/lib/config';
 import './globals.css';
 
 // Font di-host sendiri saat build (tidak memanggil Google saat runtime)
-// Tipografi: Manrope (teks, mudah dibaca) + Bitter (judul, serif kokoh)
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-body' });
-const bitter = Bitter({
-  subsets: ['latin'],
-  weight: ['600', '700'],
-  variable: '--font-heading',
-});
+// Tipografi: satu keluarga, Archivo. Judul memakai lebar 112% (lihat .font-judul)
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-body' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -38,15 +33,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#e6e4de' },
-    { media: '(prefers-color-scheme: dark)', color: '#1b1815' },
+    { media: '(prefers-color-scheme: light)', color: '#f3f6f3' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c1a14' },
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // suppressHydrationWarning: atribut data-theme dipasang theme-init.js sebelum React aktif
-    <html lang="id" className={`${manrope.variable} ${bitter.variable}`} suppressHydrationWarning>
+    <html lang="id" className={archivo.variable} suppressHydrationWarning>
       <head>
         {/* Sengaja sinkron (blocking) agar tema terpasang sebelum halaman digambar; file kecil & lokal */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}

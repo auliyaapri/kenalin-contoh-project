@@ -23,7 +23,7 @@ export const siteConfig = {
   name: process.env.NEXT_PUBLIC_SITE_NAME ?? 'Contoh Construction',
   tagline: 'Contoh Website Kontraktor Bangun & Renovasi',
   description:
-    'Contoh Construction: contoh website kontraktor untuk bangun rumah, renovasi, interior, dan gedung. Lihat contoh pekerjaan, rancang rumah 3D, lalu konsultasi lewat WhatsApp.',
+    'Contoh Construction: contoh website kontraktor untuk bangun rumah, renovasi, interior, dan gedung. Lihat contoh pekerjaan, susun denah rumah 3D, lalu konsultasi lewat WhatsApp.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-contoh-construction.vercel.app',
   waNumber,
   // Tampilan nomor untuk dibaca manusia
