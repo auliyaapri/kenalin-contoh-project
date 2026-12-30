@@ -12,6 +12,7 @@ import {
   Group,
   HemisphereLight,
   IcosahedronGeometry,
+  Matrix4,
   Mesh,
   MeshStandardMaterial,
   NeutralToneMapping,
@@ -25,6 +26,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 type Gambar = (x: CanvasRenderingContext2D, n: number, acak: () => number) => void;
 
@@ -410,6 +412,47 @@ export class Alat {
 export function kosongkan(g: Group) {
   g.traverse((m) => m instanceof Mesh && m.geometry.dispose());
   g.clear();
+}
+
+/** Gabungkan semua mesh sebahan di dalam grup jadi satu, supaya jauh lebih ringan digambar */
+export function satukan(g: Group, mesh: Mesh[]) {
+  g.updateWorldMatrix(true, true);
+  const balik = new Matrix4().copy(g.matrixWorld).invert();
+  const kelompok = new Map<MeshStandardMaterial, { geo: BufferGeometry[]; bayang: boolean }>();
+  for (const m of mesh) {
+    const geo = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+    const letak = balik.clone().multiply(m.matrixWorld);
+    geo.applyMatrix4(letak);
+    // Mesh yang dicerminkan: urutan titik segitiganya dibalik supaya tetap menghadap keluar
+    if (letak.determinant() < 0)
+      for (const a of Object.values(geo.attributes) as BufferAttribute[]) {
+        const n = a.itemSize;
+        for (let i = 0; i < a.count; i += 3)
+          for (let j = 0; j < n; j++) {
+            const [p, q] = [(i + 1) * n + j, (i + 2) * n + j];
+            [a.array[p], a.array[q]] = [a.array[q]!, a.array[p]!];
+          }
+      }
+    const b = m.material as MeshStandardMaterial;
+    const k = kelompok.get(b) ?? { geo: [], bayang: m.castShadow };
+    k.geo.push(geo);
+    kelompok.set(b, k);
+    m.geometry.dispose();
+    m.removeFromParent();
+  }
+  for (const [b, { geo, bayang }] of kelompok) {
+    const m = new Mesh(mergeGeometries(geo), b);
+    m.castShadow = bayang;
+    m.receiveShadow = true;
+    g.add(m);
+    geo.forEach((x) => x.dispose());
+  }
+}
+/** Semua mesh di dalam grup, sampai ke anak-anaknya */
+export function semuaMesh(g: Group) {
+  const isi: Mesh[] = [];
+  g.traverse((m) => m instanceof Mesh && isi.push(m));
+  return isi;
 }
 
 /** Ruang kosong (px) di tepi kanvas yang tertutup tulisan atau panel */

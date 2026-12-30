@@ -1,7 +1,7 @@
 // Denah yang berdiri jadi rumah: garis denah, dinding setengah, isi ruang, lalu dinding penuh dan atap.
 // Dua lantai digambar berdampingan supaya keduanya terlihat; lantai atas naik ke tempatnya saat atap dipasang.
-import { Box3, Group, Vector3, type Mesh } from 'three';
-import { Alat, kosongkan, Panggung, type Bahan, type T3 } from './alat3d';
+import { Box3, Group, Mesh, Vector3 } from 'three';
+import { Alat, kosongkan, Panggung, satukan, semuaMesh, type Bahan, type T3 } from './alat3d';
 import {
   BELAKANG,
   DEPAN,
@@ -42,7 +42,7 @@ const jepit = (v: number) => Math.min(1, Math.max(0, v));
 
 export class RumahDenah extends Panggung {
   private bagian: Bagian[] = [];
-  private tutup: Mesh[] = [];
+  private tutup: Group[] = [];
   private lt: Group[] = [];
   private maju = 0;
   private tujuMaju = 0;
@@ -58,6 +58,8 @@ export class RumahDenah extends Panggung {
     super(canvas, berubah);
     this.tuju = { ...KAMERA[0] };
     Object.assign(this.kini, this.tuju);
+    // Bayangan hanya dihitung ulang kalau ada yang bergerak, bukan saat rumahnya diputar
+    this.r.shadowMap.autoUpdate = false;
     this.langit.groundColor.set('#a9b8a4');
     this.langit.intensity = 1.55;
     this.matahari.intensity = 2.9;
@@ -98,6 +100,7 @@ export class RumahDenah extends Panggung {
   }
 
   private terapkan() {
+    this.r.shadowMap.needsUpdate = true;
     const t = this.maju;
     for (const b of this.bagian) {
       const e = 1 - (1 - jepit((t - b.mulai) / b.lama)) ** 3;
@@ -133,6 +136,7 @@ export class RumahDenah extends Panggung {
   /** Kamera memuat dua lantai yang berdampingan, atau rumah yang sudah utuh */
   private bingkai() {
     if (!this.data) return;
+    this.r.shadowMap.needsUpdate = true;
     const { lantai, atap, balik } = this.data;
     const { w, d, kiri, kanan } = susun(this.data);
     const [a, b] = balik ? [kanan, kiri] : [kiri, kanan];
@@ -173,6 +177,13 @@ export class RumahDenah extends Panggung {
     g.position.set(...di);
     g.rotation.y = putar;
     isi(new Alat(g));
+    const tutup = this.tutup.filter((t) => t.parent === g);
+    for (const t of tutup) satukan(t, semuaMesh(t));
+    const milikTutup = new Set(tutup.flatMap(semuaMesh));
+    satukan(
+      g,
+      semuaMesh(g).filter((m) => !milikTutup.has(m)),
+    );
     this.lt[f]!.add(g);
     this.bagian.push({ g, mulai, lama, gaya, y: di[1] });
   }
@@ -204,10 +215,11 @@ export class RumahDenah extends Panggung {
       'denah',
       letak,
       (g) => {
+        const tutup = g.grup();
+        this.tutup.push(tutup.g);
         for (const [p, q] of padat) {
           kotak(g, p, q, 0, POTONG, 'cat');
-          const m = kotak(g, p, q, POTONG, 0.03, 'potong', TEBAL + 0.012);
-          if (m) this.tutup.push(m);
+          kotak(tutup, p, q, POTONG, 0.03, 'potong', TEBAL + 0.012);
         }
         for (const o of urut) {
           const [p, q] = [o.di - o.w / 2, o.di + o.w / 2];
@@ -277,6 +289,11 @@ export class RumahDenah extends Panggung {
     this.halaman(q, s);
     for (let f = 0; f < q.lantai; f++) this.lantai(q, f, s);
     this.atap(q.lantai - 1, s.w, s.d, q.atap);
+    for (const g of this.lt)
+      satukan(
+        g,
+        g.children.filter((m) => m instanceof Mesh),
+      );
     this.terapkan();
     this.bingkai();
     this.gambar();
