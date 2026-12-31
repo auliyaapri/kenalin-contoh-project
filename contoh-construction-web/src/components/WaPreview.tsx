@@ -36,7 +36,7 @@ export function WaPreview() {
       onClick={(e) => e.target === e.currentTarget && close()}
       className="wa-chat"
     >
-      <div className="flex max-h-[inherit] flex-col">
+      <div className="relative flex max-h-[inherit] flex-col">
         <div className="flex items-center gap-3 bg-[#075e54] py-2.5 pr-2 pl-4 text-white max-[239px]:pl-2">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/15 max-[239px]:hidden">
             <WhatsAppIcon className="size-5" />

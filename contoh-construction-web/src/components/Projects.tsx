@@ -328,7 +328,7 @@ function Detail({ project: p, onClose }: { project: Project; onClose: () => void
   const img = p.images[i]!;
   return (
     <div
-      className="max-h-[inherit] overflow-y-auto"
+      className="relative max-h-[inherit] overflow-y-auto"
       onKeyDown={(e) => {
         if (n < 2 || e.target instanceof HTMLTextAreaElement) return;
         if (e.key === 'ArrowRight') go(1);
