@@ -24,7 +24,7 @@ export const siteConfig = {
   tagline: 'Contoh Website Kontraktor Bangun & Renovasi',
   description:
     'Contoh Construction: contoh website kontraktor untuk bangun rumah, renovasi, interior, dan gedung. Lihat contoh pekerjaan, susun denah rumah 3D, lalu konsultasi lewat WhatsApp.',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://kenalin-contoh-project-construction.vercel.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://contoh-construction.vercel.app',
   waNumber,
   // Tampilan nomor untuk dibaca manusia
   waDisplay: '0895-6364-95441',
