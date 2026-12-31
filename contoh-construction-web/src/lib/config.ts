@@ -23,7 +23,7 @@ export const siteConfig = {
   description:
     'Contoh website kontraktor: jasa bangun rumah, renovasi, dan custom interior. Free konsultasi, free survei lokasi, dan RAB transparan.',
   // TODO: ganti dengan domain asli
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-contoh-construction.vercel.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://kenalin-contoh-project-construction.vercel.app',
   waNumber,
   waDisplay: '0895-6364-95441',
 } as const;

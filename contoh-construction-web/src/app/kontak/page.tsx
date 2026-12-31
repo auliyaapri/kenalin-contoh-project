@@ -3,12 +3,14 @@ import { ConsultBuilder } from '@/components/ConsultBuilder';
 import { PageHeader } from '@/components/PageParts';
 import { Contact, Faq } from '@/components/Sections';
 import { site } from '@/data/site';
+import { shareMetadata } from '@/lib/share';
 
-export const metadata: Metadata = {
-  title: 'Kontak & Konsultasi Gratis | Contoh Construction',
-  description: `Konsultasi gratis via WhatsApp, alamat kantor, dan peta lokasi Contoh Construction di ${site.area}.`,
-  alternates: { canonical: '/kontak' },
-};
+export const metadata: Metadata = shareMetadata(
+  'Kontak & Konsultasi Gratis | Contoh Construction',
+  `Konsultasi gratis via WhatsApp, alamat kantor, dan peta lokasi Contoh Construction di ${site.area}.`,
+  '/kontak',
+  '/og/halaman-kontak.jpg',
+);
 
 export default function KontakPage() {
   return (

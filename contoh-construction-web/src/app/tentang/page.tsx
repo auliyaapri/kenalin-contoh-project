@@ -3,12 +3,14 @@ import { CtaBand, PageHeader } from '@/components/PageParts';
 import { Advantages, Process } from '@/components/Sections';
 import { projects } from '@/data/projects';
 import { site } from '@/data/site';
+import { shareMetadata } from '@/lib/share';
 
-export const metadata: Metadata = {
-  title: 'Tentang Contoh Construction | Contoh Website Kontraktor',
-  description: `Profil Contoh Construction (${site.legalName}), jasa bangun rumah, renovasi, dan interior di ${site.area}.`,
-  alternates: { canonical: '/tentang' },
-};
+export const metadata: Metadata = shareMetadata(
+  'Tentang Contoh Construction | Contoh Website Kontraktor',
+  `Profil Contoh Construction (${site.legalName}), jasa bangun rumah, renovasi, dan interior di ${site.area}.`,
+  '/tentang',
+  '/og/halaman-tentang.jpg',
+);
 
 const cover = (slug: string) => projects.find((p) => p.slug === slug)?.cover.src;
 
