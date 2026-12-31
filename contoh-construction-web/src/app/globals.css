@@ -160,6 +160,7 @@ body {
 
 /* Modal proyek: penuh layar di HP, kartu di layar lebar */
 dialog.project-modal {
+  overflow: hidden;
   width: 100%;
   max-width: 100%;
   height: 100dvh;

@@ -2,12 +2,10 @@
 
 // Klik tombol WhatsApp mana pun membuka jendela chat ini dulu: pesannya terlihat, bisa diubah, baru dikirim.
 // Dipasang sekali di layout. Tanpa JavaScript, tombolnya tetap langsung membuka WhatsApp.
-import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { projects } from '@/data/projects';
 import { siteConfig } from '@/lib/config';
-import { buildWhatsAppLink, projectUrl } from '@/lib/whatsapp';
 import { CloseIcon, WhatsAppIcon } from './icons';
+import { WaInput } from './WaInput';
 
 export function WaPreview() {
   const ref = useRef<HTMLDialogElement>(null);
@@ -29,7 +27,6 @@ export function WaPreview() {
   }, []);
 
   const close = () => ref.current?.close();
-  const project = projects.find((p) => text.split(/\s+/).includes(projectUrl(p.slug)));
   const empty = !text.trim();
 
   return (
@@ -62,50 +59,13 @@ export function WaPreview() {
 
         <div className="min-h-32 flex-1 overflow-y-auto [scrollbar-width:thin] bg-[#ece5dd] p-4 max-[239px]:p-2">
           <div className="ml-auto w-fit max-w-[92%] rounded-2xl rounded-tr-sm bg-[#dcf8c6] p-1.5 text-[#111b21] shadow-sm">
-            {project && (
-              <div className="mb-1 overflow-hidden rounded-xl bg-[#cfe9ba]">
-                <Image
-                  src={`/og/${project.slug}.jpg`}
-                  alt=""
-                  width={1200}
-                  height={630}
-                  className="h-auto w-full"
-                />
-                <p className="px-3 py-2 text-sm font-bold">{project.name}</p>
-              </div>
-            )}
             <p className="px-2.5 py-1.5 leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap">
               {empty ? 'Tulis pesan Anda di bawah.' : text}
             </p>
           </div>
         </div>
 
-        <div className="flex items-end gap-2 bg-[#f0f2f5] p-3 max-[239px]:p-2">
-          <label className="min-w-0 flex-1">
-            <span className="sr-only">Ubah pesan</span>
-            <textarea
-              value={text}
-              rows={3}
-              maxLength={1000}
-              onChange={(e) => setText(e.target.value)}
-              className="block w-full resize-none [scrollbar-width:thin] rounded-2xl bg-white px-4 py-2.5 text-base text-[#111b21] max-[239px]:px-2"
-            />
-          </label>
-          <a
-            href={empty ? undefined : buildWhatsAppLink(text)}
-            aria-disabled={empty || undefined}
-            data-wa-kirim=""
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => !empty && close()}
-            aria-label="Kirim di WhatsApp (tab baru)"
-            className="grid size-12 shrink-0 place-items-center rounded-full bg-wa text-white hover:brightness-110 aria-disabled:opacity-40"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5">
-              <path d="M2.5 20.5 22 12 2.5 3.5v6.6L15 12 2.5 13.9z" />
-            </svg>
-          </a>
-        </div>
+        <WaInput text={text} onChange={setText} onSent={close} />
       </div>
     </dialog>
   );

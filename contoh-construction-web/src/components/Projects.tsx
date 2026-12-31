@@ -4,9 +4,10 @@
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowIcon, CloseIcon, LinkIcon, WhatsAppIcon } from './icons';
+import { WaInput } from './WaInput';
 import { projects, projectSlugs, statusLabel, workTypeLabel } from '@/data/projects';
 import type { Project, ProjectImage, WorkType } from '@/data/types';
-import { buildWhatsAppLink, projectMessage, projectUrl } from '@/lib/whatsapp';
+import { projectMessage, projectUrl } from '@/lib/whatsapp';
 
 const PREFIX = '#proyek-';
 const types = (Object.keys(workTypeLabel) as WorkType[]).filter((t) =>
@@ -298,6 +299,7 @@ function Detail({ project: p, onClose }: { project: Project; onClose: () => void
   const [i, setI] = useState(0);
   const [copied, setCopied] = useState(false);
   const touch = useRef<number | null>(null);
+  const [pesan, setPesan] = useState(() => projectMessage(p.name, p.slug));
   const n = p.images.length;
   const go = (step: number) => setI((v) => (v + step + n) % n);
   const showImage = (img: ProjectImage) => {
@@ -328,7 +330,7 @@ function Detail({ project: p, onClose }: { project: Project; onClose: () => void
     <div
       className="max-h-[inherit] overflow-y-auto"
       onKeyDown={(e) => {
-        if (n < 2) return;
+        if (n < 2 || e.target instanceof HTMLTextAreaElement) return;
         if (e.key === 'ArrowRight') go(1);
         if (e.key === 'ArrowLeft') go(-1);
       }}
@@ -473,16 +475,25 @@ function Detail({ project: p, onClose }: { project: Project; onClose: () => void
           </dl>
           {p.scope && <p className="mt-4 leading-relaxed text-muted">{p.scope}</p>}
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            <a
-              href={buildWhatsAppLink(projectMessage(p.name, p.slug))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-2 rounded-md bg-wa px-5 font-bold text-white hover:brightness-110"
+          <section
+            aria-labelledby="judul-pesan-wa"
+            className="mt-6 overflow-hidden rounded-2xl border border-line"
+          >
+            <h3
+              id="judul-pesan-wa"
+              className="flex items-center gap-2.5 bg-[#075e54] px-4 py-3 font-bold text-white"
             >
-              <WhatsAppIcon className="size-5" /> Konsultasikan Proyek Serupa
-              <span className="sr-only"> (tab baru)</span>
-            </a>
+              <WhatsAppIcon className="size-5 shrink-0" /> Konsultasikan proyek serupa
+            </h3>
+            <div className="bg-[#ece5dd] p-4 max-[239px]:p-2">
+              <p className="ml-auto w-fit max-w-[92%] rounded-2xl rounded-tr-sm bg-[#dcf8c6] px-3.5 py-2.5 leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap text-[#111b21] shadow-sm">
+                {pesan.trim() ? pesan : 'Tulis pesan Anda di bawah.'}
+              </p>
+            </div>
+            <WaInput text={pesan} onChange={setPesan} />
+          </section>
+
+          <div className="mt-3 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={copy}
